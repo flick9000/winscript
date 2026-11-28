@@ -10,7 +10,7 @@ export default defineConfig({
 			title: 'WinScript',
 			description: "WinScript is a lightweight and easy to use tool designed to improve and customize your Windows experience. Easily remove bloatware, disable telemetry, improve Windows performance, bulk install your favorite apps, and more.",
 			logo: {
-				src: './src/assets/logo.svg',
+				src: './src/assets/logo.png',
 			},
 			favicon: "favicon.ico",
 			customCss: [
@@ -33,15 +33,12 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Reference',
+					label: 'Dev Guides',
 					items: [{ autogenerate: { directory: 'architecture' } }],
 				},
 				{
 					label: 'Help',
-					items: [
-						{ slug: 'help/troubleshooting' },
-						{ slug: 'help/contributing' },
-					]
+					items: [{ autogenerate: { directory: 'help' } }],
 				}
 			],
 		}),
