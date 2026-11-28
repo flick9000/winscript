@@ -27,6 +27,7 @@ export default defineConfig({
 					items: [
 						{ slug: '' },
 						{ slug: 'user/gettingstarted' },
+						{ slug: 'user/applications' },
 					],
 				},
 				{
