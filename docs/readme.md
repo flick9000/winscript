@@ -1,103 +1,49 @@
-<h1 style="color: var(--cta);">WinScript</h1>
+# Starlight Starter Kit: Basics
 
-> WinScript is a powerful, simple to use & lightweight open-source tool designed to improve and customize your Windows experience. It offers a range of features, including debloating, privacy enhancement, performance optimization, and streamlined app installation.
-
-![App Screenshot](assets/img/winscript.webp)
-
-## Features
-
-### 🧹 Debloat
-
-WinScript allows you to remove any pre-installed bloatware and unnecessary component from Windows. You can uninstall Microsoft Store, OneDrive, CoPilot, debloat or remove Microsoft Edge, disable Widgets & Taskbar Widgets, disable Windows Features such as Recall or Consumer Features & many more.
-
-### 🔒 Privacy
-
-You can disable app access to sensitive data, prevent background syncing of themes and passwords, and stop usage tracking like activity feeds, screen recording, and location-based services. The Telemetry section allows you to shut down Microsoft’s data collection of Windows, Office, updates, search, and feedback. You can disable 3rd-party apps data collection (Adobe, VS Code, Google, Nvidia etc), disable cloud-based speech recognition, DRM connectivity, and biometric services & much more.
-
-### ⚡ Performance
-
-You can enable the Ultimate Performance power plan, set background services to manual startup, reduce mouse input delays, and disable features like Superfetch, HAGS, Storage Sense, Windows Search Indexing, and Hibernation. It also allows you to fine-tune security settings for better performance by limiting Windows Defender’s CPU usage, disabling Core Isolation & more.
-
-### 📦 App Installer
-
-The Browse Apps section in WinScript makes it easy to bulk install all your essential software in just a few clicks. Choose from a list of popular apps—browsers, utilities, dev tools, media players, and more, and WinScript will generate a script to install them automatically using your preferred package manager: Chocolatey or Winget.
-
-## Usage
-
-> [!Warning]
-> WinScript must be run as Administrator to function properly.
-
-🖥️ **Launch Command**:
+[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
 
 ```
-irm "https://winscript.cc/irm" | iex
+npm create astro@latest -- --template starlight
 ```
 
-🖥️ **Via Winget**:
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+
+## 🚀 Project Structure
+
+Inside of your Astro + Starlight project, you'll see the following folders and files:
 
 ```
-winget install winscript
+.
+├── public/
+├── src/
+│   ├── assets/
+│   ├── content/
+│   │   └── docs/
+│   └── content.config.ts
+├── astro.config.mjs
+├── package.json
+└── tsconfig.json
 ```
 
-## Build
+Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
 
-### 📋 Prerequisites
+Images can be added to `src/assets/` and embedded in Markdown with a relative link.
 
-- NodeJS (LTS)
+Static assets, like favicons, can be placed in the `public/` directory.
 
-```
-winget install --id OpenJS.NodeJS.LTS
-```
+## 🧞 Commands
 
-- Rust & Cargo
+All commands are run from the root of the project, from a terminal:
 
-```
-winget install --id Rustlang.Rustup
-```
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-### 🛠️ How to build
+## 👀 Want to learn more?
 
-- Clone the repository
-
-```
-git clone https://github.com/flick9000/winscript.git
-cd winscript/app
-```
-
-- Install dependencies
-
-```
-npm install
-```
-
-- Build the app
-
-```
-npm run tauri build
-```
-
-After building, the compiled executable will be available inside the src-tauri/target/release directory.
-
-## Support
-
-### 👷 Contributing
-
-Contributions are welcome! Fork the repository and create a pull request with your changes.
-
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a new Pull Request
-
-### ⭐ Star
-
-Feel free to leave a star and help the project reach more people!
-
-### ☕ Donate
-
-If you find this project helpful, consider supporting it by [buying me a coffee!](https://ko-fi.com/flick9000)
-
-## License
-
-📒 This project is licensed under the GPL v3 License. See the [LICENSE](LICENSE) file for more details.
+Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
