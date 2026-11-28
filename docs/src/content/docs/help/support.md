@@ -2,7 +2,7 @@
 title: Support WinScript
 ---
 
-WinScript is an project developed and maintained by a solo developer. Every feature, improvement, bug fix, and update takes time and effort, and your support helps make continued development possible.
+WinScript is a project developed and maintained by a solo developer. Every feature, improvement, bug fix, and update takes time and effort, and your support helps make continued development possible.
 
 If you enjoy using WinScript, here are a few ways you can support the project!
 
@@ -24,17 +24,16 @@ Any amount is appreciated, and there's absolutely no obligation.
 
 **[☕ Buy me a coffee.](https://ko-fi.com/flick9000)**
 
-
 ## Contribute to the Project
 
 You can also support WinScript by:
 
-- Reporting bugs and issues.
-- Suggesting useful new features.
-- Contributing code.
-- Improving documentation.
-- Sharing WinScript with friends or other communities.
+- Reporting bugs and issues
+- Suggesting useful new features
+- Contributing code
+- Improving documentation
+- Sharing WinScript with friends or other communities
 
 Even small contributions can make a meaningful difference.
 
-See the [Contributing](../contributing) guide to learn how you can get involved.
+See the [Contributing](contributing) guide to learn how you can get involved.

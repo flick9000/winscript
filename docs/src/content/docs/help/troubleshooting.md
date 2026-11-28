@@ -38,7 +38,7 @@ If Windows Setup does not use your generated `autounattend.xml` file:
 - Make sure the filename is exactly `autounattend.xml`.
 - Place the file in the root directory of your Windows installation USB.
 
-For more information, see the [Autounattend](../autounattend) guide.
+For more information, see the [Autounattend](../user/autounattend) guide.
 
 ## Getting Further Help
 

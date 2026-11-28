@@ -7,11 +7,11 @@ title: Getting Started
 Before getting started, make sure your system meets the following requirements:
 
 - Windows 11
-- An internet connection if installing applications.
+- An internet connection if installing applications
 
 ## Downloading WinScript
 
-To get started, you'll first need to download WinScript.
+To get started, download WinScript using one of the following methods:
 
 1. Visit the [official WinScript repository](https://github.com/flick9000/winscript).
 2. Navigate to the Releases section.
@@ -33,9 +33,7 @@ winget install winscript
 
 WinScript provides an interface identical to Windows Settings for browsing available tweaks, configuring options, and selecting applications.
 
-The interface is divided into different categories, making it easy to find the settings and features you're looking for.
-
-You can also change the application language to one of the available translations using the localization options.
+The interface is divided into categories, making it easy to find the settings and features you need. You can also change the application language using the localization options.
 
 ### Create a Restore Point
 
@@ -45,7 +43,7 @@ I strongly recommend creating one before running your first script.
 
 ### Review Your Selections
 
-Take your time browsing the available tweaks and applications. Read their descriptions and make sure you understand what each selection does.
+Take your time browsing available tweaks and applications. Read their descriptions and make sure you understand what each selection does.
 
 Only select options you're comfortable applying to your system. You don't need to select everything!
 
@@ -55,13 +53,13 @@ Only select options you're comfortable applying to your system. You don't need t
 
 If you're unsure where to start, WinScript provides presets that let you quickly select predefined groups of tweaks.
 
-You can find these in the **Run Script** tab. Presets are a convenient starting point, but i recommend reviewing their selections before generating or executing a script.
+You can find these in the **Run Script** tab. Presets are a convenient starting point, but I recommend reviewing their selections before generating or executing a script.
 
 ### Installing Applications
 
-WinScript also allows you to select applications to install through package managers such as Winget and Chocolatey. Browse the available applications and select the ones you want included in your configuration.
+WinScript also allows you to select applications to install through package managers such as Winget and Chocolatey. Browse available applications and select the ones you want included in your configuration.
 
-You can also manually enter package IDs for applications that aren't listed. This gives you access to a much wider selection of applications beyond the predefined list.
+You can also manually enter package IDs for applications that aren't listed, giving you access to a much wider selection of software beyond the predefined list.
 
 ### Importing & Exporting Configurations
 

@@ -14,8 +14,8 @@ To generate your file:
 
 1. Open WinScript.
 2. Navigate to the **Run Script** section.
-4. Review your selections carefully.
-5. Use the 'Create Autounattend' button to create `autounattend.xml`.
+3. Review your selections carefully.
+4. Use the 'Create Autounattend' button to generate `autounattend.xml`.
 
 The generated file contains the configuration based on your selections.
 
@@ -25,7 +25,7 @@ You can use the generated answer file with a Windows installation USB.
 
 ### 1. Create Windows Installation Media
 
-First, prepare a bootable Windows installation USB using the official Windows installation media creation process or third party tools like Rufus.
+First, prepare a bootable Windows installation USB using the official Windows installation media creation process or third-party tools like Rufus.
 
 ### 2. Copy the Answer File
 
