@@ -30,6 +30,7 @@ export default defineConfig({
 						{ slug: 'user/tweaks' },
 						{ slug: 'user/applications' },
 						{ slug: 'user/autounattend' },
+						{ slug: 'user/troubleshooting' },
 					],
 				},
 				{
