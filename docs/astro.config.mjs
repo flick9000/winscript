@@ -27,7 +27,9 @@ export default defineConfig({
 					items: [
 						{ slug: '' },
 						{ slug: 'user/gettingstarted' },
+						{ slug: 'user/tweaks' },
 						{ slug: 'user/applications' },
+						{ slug: 'user/autounattend' },
 					],
 				},
 				{
