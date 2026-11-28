@@ -30,13 +30,19 @@ export default defineConfig({
 						{ slug: 'user/tweaks' },
 						{ slug: 'user/applications' },
 						{ slug: 'user/autounattend' },
-						{ slug: 'user/troubleshooting' },
 					],
 				},
 				{
 					label: 'Reference',
 					items: [{ autogenerate: { directory: 'architecture' } }],
 				},
+				{
+					label: 'Help',
+					items: [
+						{ slug: 'help/troubleshooting' },
+						{ slug: 'help/contributing' },
+					]
+				}
 			],
 		}),
 	],
