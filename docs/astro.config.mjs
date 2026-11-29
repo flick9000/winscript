@@ -4,6 +4,7 @@ import starlight from "@astrojs/starlight";
 
 export default defineConfig({
     site: "https://docs.winscript.cc",
+    publicDir: "../shared/public",
     integrations: [
         starlight({
             title: "WinScript",
@@ -12,7 +13,7 @@ export default defineConfig({
             logo: {
                 src: "./src/assets/logo.png",
             },
-            favicon: "./src/assets/favicon.ico",
+            favicon: "/favicon.ico",
             customCss: ["./src/assets/theme.css", "@fontsource-variable/inter"],
             social: [
                 { icon: "github", label: "GitHub", href: "https://github.com/flick9000/winscript" },
