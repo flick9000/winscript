@@ -1,90 +1,89 @@
 @layer base, starlight, theme, components, utilities;
 
 @layer theme {
-  :root {
-    --background: #202020;
-    --elevated: #171717;
-    --text: #ffffff;
-    --muted: #cccccc;
-    --primary: #6040bf;
+    :root {
+        --background: #202020;
+        --elevated: #171717;
+        --text: #ffffff;
+        --muted: #cccccc;
+        --primary: #6040bf;
 
-    --primary-light: #8a6fe0;
-    --primary-soft: color-mix(in srgb, var(--primary) 18%, transparent);
-    --border: color-mix(in srgb, var(--text) 12%, transparent);
+        --primary-light: #8a6fe0;
+        --primary-soft: color-mix(in srgb, var(--primary) 18%, transparent);
+        --border: color-mix(in srgb, var(--text) 12%, transparent);
 
-    color-scheme: dark;
-  }
+        color-scheme: dark;
+    }
 
-  :root[data-theme='light'] {
-    --background: #ffffff;
-    --elevated: #f3f3f3;
-    --text: #000000;
-    --muted: #555555;
-    --primary: #6040bf;
-    --primary-light: #6040bf;
-    --primary-soft: color-mix(in srgb, var(--primary) 12%, transparent);
-    --border: color-mix(in srgb, var(--text) 14%, transparent);
+    :root[data-theme="light"] {
+        --background: #ffffff;
+        --elevated: #f3f3f3;
+        --text: #000000;
+        --muted: #555555;
+        --primary: #6040bf;
+        --primary-light: #6040bf;
+        --primary-soft: color-mix(in srgb, var(--primary) 12%, transparent);
+        --border: color-mix(in srgb, var(--text) 14%, transparent);
 
-    color-scheme: light;
-  }
+        color-scheme: light;
+    }
 
-  :root {
-    --sl-color-accent-low: #2a1f52;
-    --sl-color-accent: var(--primary);
-    --sl-color-accent-high: #c9bbf5;
+    :root {
+        --sl-color-accent-low: #2a1f52;
+        --sl-color-accent: var(--primary);
+        --sl-color-accent-high: #c9bbf5;
 
-    --sl-color-white: var(--text);
-    --sl-color-gray-1: var(--text);
-    --sl-color-gray-2: var(--muted);
-    --sl-color-gray-3: #999999;
-    --sl-color-gray-4: #666666;
-    --sl-color-gray-5: #353535;
-    --sl-color-gray-6: var(--elevated);
-    --sl-color-black: var(--background);
+        --sl-color-white: var(--text);
+        --sl-color-gray-1: var(--text);
+        --sl-color-gray-2: var(--muted);
+        --sl-color-gray-3: #999999;
+        --sl-color-gray-4: #666666;
+        --sl-color-gray-5: #353535;
+        --sl-color-gray-6: var(--elevated);
+        --sl-color-black: var(--background);
 
-    --sl-color-bg: var(--background);
-    --sl-color-bg-nav: var(--elevated);
-    --sl-color-bg-sidebar: var(--elevated);
-    --sl-color-bg-inline-code: var(--elevated);
-    --sl-color-text: var(--muted);
-    --sl-color-text-accent: var(--primary-light);
-    --sl-color-text-invert: #ffffff;
-    --sl-color-hairline: var(--border);
-    --sl-color-hairline-light: var(--border);
-    --sl-color-hairline-shade: var(--border);
-    --sl-color-backdrop-overlay: rgba(0, 0, 0, 0.6);
+        --sl-color-bg: var(--background);
+        --sl-color-bg-nav: var(--elevated);
+        --sl-color-bg-sidebar: var(--elevated);
+        --sl-color-bg-inline-code: var(--elevated);
+        --sl-color-text: var(--muted);
+        --sl-color-text-accent: var(--primary-light);
+        --sl-color-text-invert: #ffffff;
+        --sl-color-hairline: var(--border);
+        --sl-color-hairline-light: var(--border);
+        --sl-color-hairline-shade: var(--border);
+        --sl-color-backdrop-overlay: rgba(0, 0, 0, 0.6);
 
-    --sl-border-radius: 0.5rem;
-    --sl-font: 'Inter Variable', sans-serif;
-    --sl-font-system-mono: 'Cascadia Code', 'Cascadia Mono', ui-monospace,
-      Consolas, monospace;
-    --sl-content-width: 46rem;
-  }
+        --sl-border-radius: 0.5rem;
+        --sl-font: "Inter Variable", sans-serif;
+        --sl-font-system-mono: "Cascadia Code", "Cascadia Mono", ui-monospace, Consolas, monospace;
+        --sl-content-width: 46rem;
+    }
 
-  :root[data-theme='light'] {
-    --sl-color-accent-low: #e6e0f7;
-    --sl-color-accent: var(--primary);
-    --sl-color-accent-high: #3d2788;
+    :root[data-theme="light"] {
+        --sl-color-accent-low: #e6e0f7;
+        --sl-color-accent: var(--primary);
+        --sl-color-accent-high: #3d2788;
 
-    --sl-color-white: #000000;
-    --sl-color-gray-1: #111111;
-    --sl-color-gray-2: var(--muted);
-    --sl-color-gray-3: #777777;
-    --sl-color-gray-4: #999999;
-    --sl-color-gray-5: #d6d6d6;
-    --sl-color-gray-6: var(--elevated);
-    --sl-color-gray-7: var(--elevated);
-    --sl-color-black: #ffffff;
+        --sl-color-white: #000000;
+        --sl-color-gray-1: #111111;
+        --sl-color-gray-2: var(--muted);
+        --sl-color-gray-3: #777777;
+        --sl-color-gray-4: #999999;
+        --sl-color-gray-5: #d6d6d6;
+        --sl-color-gray-6: var(--elevated);
+        --sl-color-gray-7: var(--elevated);
+        --sl-color-black: #ffffff;
 
-    --sl-color-bg: var(--background);
-    --sl-color-bg-nav: var(--background);
-    --sl-color-bg-sidebar: var(--elevated);
-    --sl-color-bg-inline-code: var(--elevated);
-    --sl-color-text: var(--muted);
-    --sl-color-text-accent: var(--primary);
-    --sl-color-text-invert: #ffffff;
-    --sl-color-backdrop-overlay: rgba(0, 0, 0, 0.35);
-  }
+        --sl-color-bg: var(--background);
+        --sl-color-bg-nav: var(--background);
+        --sl-color-bg-sidebar: var(--elevated);
+        --sl-color-bg-inline-code: var(--elevated);
+        --sl-color-text: var(--muted);
+        --sl-color-text-accent: var(--primary);
+        --sl-color-text-invert: #ffffff;
+        --sl-color-backdrop-overlay: rgba(0, 0, 0, 0.35);
+    }
 }
 
 h1 {
@@ -93,89 +92,89 @@ h1 {
 }
 
 @layer components {
-  .sl-markdown-content :is(h1, h2, h3, h4) {
-    color: var(--text);
-  }
+    .sl-markdown-content :is(h1, h2, h3, h4) {
+        color: var(--text);
+    }
 
-  .sl-markdown-content a:not(.sl-link-button):not([class*='card']) {
-    color: var(--sl-color-text-accent);
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
-  }
-  .sl-markdown-content a:not(.sl-link-button):hover {
-    text-decoration-thickness: 2px;
-  }
+    .sl-markdown-content a:not(.sl-link-button):not([class*="card"]) {
+        color: var(--sl-color-text-accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+    }
+    .sl-markdown-content a:not(.sl-link-button):hover {
+        text-decoration-thickness: 2px;
+    }
 
-  header.header {
-    border-bottom: 1px solid var(--border);
-  }
-  .sidebar-pane {
-    border-inline-end: 1px solid var(--border);
-  }
-  .sidebar-content a[aria-current='page'] {
-    background-color: var(--primary-soft);
-    color: var(--sl-color-text-accent);
-    font-weight: 600;
-  }
-  .sidebar-content a:not([aria-current='page']):hover {
-    color: var(--text);
-  }
+    header.header {
+        border-bottom: 1px solid var(--border);
+    }
+    .sidebar-pane {
+        border-inline-end: 1px solid var(--border);
+    }
+    .sidebar-content a[aria-current="page"] {
+        background-color: var(--primary-soft);
+        color: var(--sl-color-text-accent);
+        font-weight: 600;
+    }
+    .sidebar-content a:not([aria-current="page"]):hover {
+        color: var(--text);
+    }
 
-  starlight-toc a[aria-current='true'] {
-    color: var(--sl-color-text-accent);
-  }
+    starlight-toc a[aria-current="true"] {
+        color: var(--sl-color-text-accent);
+    }
 
-  .sl-link-button.primary {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: #ffffff;
-    font-weight: 600;
-  }
-  .sl-link-button.primary:hover {
-    background-color: color-mix(in srgb, var(--primary) 85%, white);
-    border-color: color-mix(in srgb, var(--primary) 85%, white);
-  }
-  .sl-link-button.secondary {
-    border-color: var(--border);
-    color: var(--text);
-  }
-  .sl-link-button.secondary:hover {
-    background-color: var(--elevated);
-  }
+    .sl-link-button.primary {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: #ffffff;
+        font-weight: 600;
+    }
+    .sl-link-button.primary:hover {
+        background-color: color-mix(in srgb, var(--primary) 85%, white);
+        border-color: color-mix(in srgb, var(--primary) 85%, white);
+    }
+    .sl-link-button.secondary {
+        border-color: var(--border);
+        color: var(--text);
+    }
+    .sl-link-button.secondary:hover {
+        background-color: var(--elevated);
+    }
 
-  .sl-markdown-content .card {
-    background-color: var(--elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--sl-border-radius);
-  }
+    .sl-markdown-content .card {
+        background-color: var(--elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--sl-border-radius);
+    }
 
-  .sl-markdown-content :not(pre) > code {
-    border: 1px solid var(--border);
-    border-radius: 0.3rem;
-    padding: 0.1em 0.35em;
-  }
-  .expressive-code {
-    --ec-brdRad: var(--sl-border-radius);
-    --ec-brdCol: var(--border);
-  }
+    .sl-markdown-content :not(pre) > code {
+        border: 1px solid var(--border);
+        border-radius: 0.3rem;
+        padding: 0.1em 0.35em;
+    }
+    .expressive-code {
+        --ec-brdRad: var(--sl-border-radius);
+        --ec-brdCol: var(--border);
+    }
 
-  .sl-markdown-content table th {
-    background-color: var(--elevated);
-    color: var(--text);
-  }
+    .sl-markdown-content table th {
+        background-color: var(--elevated);
+        color: var(--text);
+    }
 
-  site-search button[data-open-modal] {
-    background-color: var(--elevated);
-    border: 1px solid var(--border);
-  }
+    site-search button[data-open-modal] {
+        background-color: var(--elevated);
+        border: 1px solid var(--border);
+    }
 
-  :focus-visible {
-    outline: 2px solid var(--primary-light);
-    outline-offset: 2px;
-  }
+    :focus-visible {
+        outline: 2px solid var(--primary-light);
+        outline-offset: 2px;
+    }
 
-  ::selection {
-    background-color: color-mix(in srgb, var(--primary) 45%, transparent);
-    color: var(--text);
-  }
+    ::selection {
+        background-color: color-mix(in srgb, var(--primary) 45%, transparent);
+        color: var(--text);
+    }
 }

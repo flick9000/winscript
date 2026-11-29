@@ -18,7 +18,6 @@ This ensures that script generation behaves consistently regardless of which fro
 
 ## Design Principles
 
-
 - **One generator:** Script generation is handled by shared TypeScript code, independent of the DOM or Tauri.
 - **Internationalization:** All user-facing text is translatable and stored in locale files rather than hard-coded into components or generators.
 - **Small binaries:** Release builds prioritize executable size and performance.

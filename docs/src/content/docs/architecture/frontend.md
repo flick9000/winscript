@@ -1,5 +1,5 @@
 ---
-title: Frontend 
+title: Frontend
 ---
 
 WinScript has two frontends: a native desktop application and a browser-based website.
@@ -8,15 +8,15 @@ Both are built with Astro and share UI components, localization, assets, and scr
 
 ## Shared Components
 
-| Component | Purpose |
-|---|---|
-| `ScriptToggle`, `DebloatToggle`, `AppToggle` | Individual selectable tweaks or applications |
-| `ScriptGroup`, `DebloatGroup`, `AppGroup`, `GroupToggle` | Groups related entries |
-| `ButtonEntry` | Represents an action rather than a persistent selection |
-| `ScriptRadio` | Radio options |
-| `Select` | Dropdown selection |
-| `Tab` | Tab content container |
-| `MockupCode` | Code preview |
+| Component                                                | Purpose                                                 |
+| -------------------------------------------------------- | ------------------------------------------------------- |
+| `ScriptToggle`, `DebloatToggle`, `AppToggle`             | Individual selectable tweaks or applications            |
+| `ScriptGroup`, `DebloatGroup`, `AppGroup`, `GroupToggle` | Groups related entries                                  |
+| `ButtonEntry`                                            | Represents an action rather than a persistent selection |
+| `ScriptRadio`                                            | Radio options                                           |
+| `Select`                                                 | Dropdown selection                                      |
+| `Tab`                                                    | Tab content container                                   |
+| `MockupCode`                                             | Code preview                                            |
 
 ## Application State
 

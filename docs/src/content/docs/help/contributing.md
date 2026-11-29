@@ -44,6 +44,7 @@ If you want to contribute code, you can follow this process:
 6. Open a Pull Request against the original repository.
 
 When opening a Pull Request:
+
 - Explain what your changes do.
 - Keep changes focused and avoid unrelated modifications.
 

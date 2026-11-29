@@ -8,7 +8,7 @@ Instead of downloading and installing applications individually, you can select 
 
 ## Selecting Applications
 
-Navigate to the 'Browse Apps' section to browse the available applications. Applications are organized into categories to make finding what you need easier. 
+Navigate to the 'Browse Apps' section to browse the available applications. Applications are organized into categories to make finding what you need easier.
 
 Your selected applications will be included when generating your script.
 
@@ -73,6 +73,7 @@ Instead of updating applications individually, you can use the update functional
 This helps keep your applications up to date with little to no effort.
 
 Keep in mind that:
+
 - Certain applications may need to be closed before updating.
 - Review any prompts displayed by the package manager during the process.
 
