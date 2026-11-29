@@ -36,4 +36,4 @@ You can also support WinScript by:
 
 Even small contributions can make a meaningful difference.
 
-See the [Contributing](contributing) guide to learn how you can get involved.
+See the [Contributing](/help/contributing) guide to learn how you can get involved.
