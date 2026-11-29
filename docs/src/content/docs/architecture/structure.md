@@ -57,4 +57,4 @@ These are not shared imports as they differ in functionality.
 | Add or update translations | `shared/i18n/locales/` |
 | Add shared icons | `shared/public/` |
 | Modify native functionality | `desktop/src-tauri/` |
-| Update documentation | `docs/content/` |
+| Update documentation | `docs/src/content/` |
