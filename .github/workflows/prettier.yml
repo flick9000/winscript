@@ -31,3 +31,4 @@ jobs:
                   $env:NODE_NO_WARNINGS = "1"
                   npm --prefix desktop run format:check
                   npm --prefix website run format:check
+                  npm --prefix docs run format:check
