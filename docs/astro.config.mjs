@@ -3,7 +3,6 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-	publicDir: "../shared/public",
 	site: "https://docs.winscript.cc",
 	integrations: [
 		starlight({

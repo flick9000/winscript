@@ -92,6 +92,11 @@ h1 {
     letter-spacing: -0.01em;
 }
 
+img {
+  border-radius: 10px;
+  object-fit: cover;
+}
+
 @layer components {
   .sl-markdown-content :is(h1, h2, h3, h4) {
     color: var(--text);
