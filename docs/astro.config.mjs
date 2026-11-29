@@ -11,7 +11,7 @@ export default defineConfig({
 			logo: {
 				src: './src/assets/logo.png',
 			},
-			favicon: "favicon.ico",
+			favicon: './src/assets/favicon.ico',
 			customCss: [
 				'./src/assets/theme.css',
 				'@fontsource-variable/inter',
