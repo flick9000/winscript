@@ -24,6 +24,7 @@ jobs:
               run: |
                   npm --prefix desktop ci
                   npm --prefix website ci
+                  npm --prefix docs ci
 
             - name: Prettier check
               shell: pwsh
