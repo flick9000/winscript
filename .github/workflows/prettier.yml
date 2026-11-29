@@ -24,6 +24,7 @@ jobs:
               run: |
                   npm --prefix desktop ci
                   npm --prefix website ci
+                  npm --prefix docs ci
 
             - name: Prettier check
               shell: pwsh
@@ -31,3 +32,4 @@ jobs:
                   $env:NODE_NO_WARNINGS = "1"
                   npm --prefix desktop run format:check
                   npm --prefix website run format:check
+                  npm --prefix docs run format:check
