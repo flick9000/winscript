@@ -52,6 +52,11 @@ try {
         Write-Host ""
         Write-Host "Thanks for using WinScript!" -ForegroundColor Magenta
         Write-Host ""
+        Write-Host "If WinScript has been helpful to you, consider supporting the project." -ForegroundColor Magenta
+        Write-Host "You can star the repository on GitHub, share it with others, or make a donation to help development." -ForegroundColor Magenta
+        Write-Host "Your support helps keep WinScript free, open-source, and continuously improving." -ForegroundColor Magenta
+        Write-Host "https://ko-fi.com/flick9000 [Ctrl + Click]" -ForegroundColor Magenta
+        Write-Host ""
     }
     
 }
