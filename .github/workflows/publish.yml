@@ -110,7 +110,7 @@ jobs:
 
             - name: Create Draft release
               run: |
-                  gh release create ${{ github.ref_name }} --title ${{ github.ref_name }} --draft
+                  gh release create ${{ github.ref_name }} --title ${{ github.ref_name }} --notes '<a href="https://github.com/sponsors/flick9000"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/badge/Sponsor-GitHub.svg?logo=githubsponsors&amp;variant=outline&amp;size=sm&amp;mode=dark"><img alt="GitHub Sponsors" src="https://www.shieldcn.dev/badge/Sponsor-GitHub.svg?logo=githubsponsors&amp;variant=outline&amp;size=sm&amp;mode=light"></picture></a> <a href="https://ko-fi.com/flick9000"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.shieldcn.dev/badge/Ko--fi-sponsor.svg?logo=kofi&amp;variant=outline&amp;size=sm&amp;mode=dark"><img alt="Ko-fi" src="https://www.shieldcn.dev/badge/Ko--fi-sponsor.svg?logo=kofi&amp;variant=outline&amp;size=sm&amp;mode=light"></picture></a>' --draft
               env:
                   GH_TOKEN: ${{ github.token }}
 
