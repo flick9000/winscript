@@ -364,6 +364,7 @@ const controlPanel = document.getElementById("openControlPanel");
 const visualEffects = document.getElementById("openVisualEffects");
 const pageFile = document.getElementById("openPageFile");
 const msConfig = document.getElementById("openMSConfig");
+const batteryReport = document.getElementById("batteryReport");
 
 windowsSettings?.addEventListener("click", () => {
     Command.create("cmd", ["/c", "start", "ms-settings:"]).execute();
@@ -383,6 +384,14 @@ pageFile?.addEventListener("click", () => {
 
 msConfig?.addEventListener("click", () => {
     Command.create("cmd", ["/c", "start", "msconfig"]).execute();
+});
+
+batteryReport?.addEventListener("click", () => {
+    Command.create("powershell", [
+        "-NoProfile",
+        "-Command",
+        'powercfg /batteryreport /output "$env:TEMP\\battery-report.html"; Invoke-Item "$env:TEMP\\battery-report.html"',
+    ]).execute();
 });
 
 // MAS Checkbox
