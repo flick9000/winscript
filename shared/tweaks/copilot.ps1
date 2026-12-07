@@ -3,7 +3,7 @@ if (-not (Get-AppxPackage "*Microsoft.CoPilot*")) {
     Write-Host "Microsoft Copilot already uninstalled."
 }
 else {
-    Get-AppxPackage "*Microsoft.CoPilot*" | Remove-AppxPackage
+    Get-AppxPackage "*Microsoft.CoPilot*" -AllUsers | Remove-AppxPackage -AllUsers
     Write-Host "Uninstalled Microsoft Copilot."
 }
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot" /v "TurnOffWindowsCopilot" /t "REG_DWORD" /d 1 /f
