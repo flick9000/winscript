@@ -5,13 +5,11 @@ Remove-Item -Path "HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" -Recurse 
 Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" -Recurse -Force
 Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching" -Recurse -Force
 Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" -Recurse -Force
-Write-Host "Re-enabling WU services"
 $defaultUpdateServices = @("bits", "wuauserv", "usosvc", "WaaSMedicSvc")
 foreach ($service in $defaultUpdateServices) {
     Set-Service -Name $service -StartupType Manual
-    Write-Host "Set service '$service' startup type to manual."
+    Write-Host "Restored Windows Update service: '$service'."
 }
-Write-Host "Re-enabling WU scheduled tasks"
 $defaultUpdateTasks = @(
     '\Microsoft\Windows\InstallService\',
     '\Microsoft\Windows\UpdateOrchestrator\',
@@ -22,6 +20,7 @@ $defaultUpdateTasks = @(
 )
 foreach ($path in $defaultUpdateTasks) { 
     Get-ScheduledTask -TaskPath "$path*" | Enable-ScheduledTask
+    Write-Host "Restored Windows Update task: '$task'."
 }
 Write-Host "Resetting Windows local security policies to default"
 secedit /configure /cfg "$Env:SystemRoot\inf\defltbase.inf" /db defltbase.sdb

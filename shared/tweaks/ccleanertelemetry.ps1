@@ -15,5 +15,5 @@ $ccleanerTelemetry = @(
 )
 foreach ($path in $ccleanerTelemetry) {
     reg add "HKLM\Software\Piriform\CCleaner" /v $path /t REG_DWORD /d 0 /f | Out-Null
-    Write-Host "Disabled CCleaner telemetry."
+    Write-Host "Disabled CCleaner telemetry: $path."
 }

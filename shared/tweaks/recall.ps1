@@ -1,10 +1,10 @@
 Write-Host '-- Removing Recall' -ForegroundColor Magenta
 try {
     Disable-WindowsOptionalFeature -FeatureName "Recall" -Online -NoRestart -ErrorAction Stop | Out-Null
-    Write-Output "Removed the Recall feature."
+    Write-Host "Removed the Recall feature."
 }
 catch {
-    Write-Output "Feature not found." 
+    Write-Host "Feature not found." 
 }
 $recallTasks = @('\Microsoft\Windows\WindowsAI\*', '\Microsoft\Windows\Recall\*')
 foreach ($taskPath in $recallTasks) {
