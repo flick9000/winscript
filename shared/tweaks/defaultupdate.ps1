@@ -9,6 +9,7 @@ Write-Host "Re-enabling WU services"
 $defaultUpdateServices = @("bits", "wuauserv", "usosvc", "WaaSMedicSvc")
 foreach ($service in $defaultUpdateServices) {
     Set-Service -Name $service -StartupType Manual
+    Write-Host "Set service '$service' startup type to manual."
 }
 Write-Host "Re-enabling WU scheduled tasks"
 $defaultUpdateTasks = @(

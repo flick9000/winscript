@@ -8,6 +8,7 @@ $updateServices = @("BITS", "wuauserv", "UsoSvc", "WaaSMedicSvc")
 foreach ($service in $updateServices) {
     Stop-Service -Name $service
     Set-Service -Name $service -StartupType Disabled
+    Write-Host "Set service '$service' startup type to disabled."
 }
 Remove-Item -Path "$env:SystemDrive\Windows\SoftwareDistribution\Download\*" -Recurse -Force
 Write-Host "Disabling Windows Update Scheduled Tasks"

@@ -17,3 +17,4 @@ foreach ($task in $nvidiaTasks) {
     }
 }
 Set-Service -Name "NvTelemetryContainer" -StartupType Disabled
+Write-Host "Set service 'NvTelemetryContainer' startup type to disabled."

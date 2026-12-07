@@ -3,9 +3,9 @@ $manualServices = @("ALG", "AppMgmt", "AppReadiness", "Appinfo", "AxInstSV", "BD
 $disabledServices = @("AppVClient", "AssignedAccessManagerSvc", "DiagTrack", "DialogBlockingService", "NetTcpPortSharing", "RemoteAccess", "RemoteRegistry", "shpamsvc")
 foreach ($service in $manualServices) {
     Set-Service -Name $service -StartupType Manual
-    Write-Host "Set service '$service' startup type to Manual."
+    Write-Host "Set service '$service' startup type to manual."
 }
 foreach ($service in $disabledServices) {
     Set-Service -Name $service -StartupType Disabled
-    Write-Host "Set service '$service' startup type to Disabled."
+    Write-Host "Set service '$service' startup type to disabled."
 }
