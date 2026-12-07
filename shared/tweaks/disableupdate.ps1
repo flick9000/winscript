@@ -21,7 +21,7 @@ $disableUpdateTasks = @(
     '\Microsoft\WindowsUpdate\'
 )
 foreach ($task in $disableUpdateTasks) {
-    $result = Disable-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
+    $result = Disable-ScheduledTask -TaskPath $task -ErrorAction SilentlyContinue
     if ($result -and $result.State -eq 'Disabled') {
         Write-Host "Disabled: $task."
     }
