@@ -1,7 +1,7 @@
-Write-Host '-- Disabling Recall' -ForegroundColor Magenta
+Write-Host '-- Removing Recall' -ForegroundColor Magenta
 try {
-    Disable-WindowsOptionalFeature -FeatureName "Recall" -Online -NoRestart -ErrorAction Stop
-    Write-Output "Successfully disabled the feature Recall."
+    Disable-WindowsOptionalFeature -FeatureName "Recall" -Online -NoRestart -ErrorAction Stop | Out-Null
+    Write-Output "Removed the Recall feature."
 }
 catch {
     Write-Output "Feature not found." 

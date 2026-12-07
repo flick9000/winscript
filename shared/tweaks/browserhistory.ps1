@@ -17,9 +17,10 @@ foreach ($path in $browserPaths) {
     if (Test-Path $path) {
         try {
             Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
+            Write-Host "Cleared: $path."
         }
         catch {
-            Write-Host "Could not clear: $path" -ForegroundColor Red
+            Write-Host "Could not clear: $path."
         }
     }
 }

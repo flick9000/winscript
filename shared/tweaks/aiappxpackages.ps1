@@ -5,7 +5,6 @@ $aiPackages = @(
     'Microsoft.WindowsAiFoundation',
     'Microsoft.Windows.Recall'
 )
-
 foreach ($package in $aiPackages) {
     try {
         $removed = $false

@@ -1,2 +1,8 @@
 Write-Host '-- Uninstalling Microsoft Store' -ForegroundColor Magenta
-Get-AppxPackage "*Microsoft.WindowsStore*" | Remove-AppxPackage
+if (-not (Get-AppxPackage "*Microsoft.WindowsStore*")) {
+    Write-Host "Microsoft Store already uninstalled."
+}
+else {
+    Get-AppxPackage "*Microsoft.WindowsStore*" | Remove-AppxPackage
+    Write-Host "Uninstalled Microsoft Store."
+}

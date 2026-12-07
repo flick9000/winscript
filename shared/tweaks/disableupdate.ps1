@@ -11,7 +11,7 @@ foreach ($service in $updateServices) {
 }
 Remove-Item -Path "$env:SystemDrive\Windows\SoftwareDistribution\Download\*" -Recurse -Force
 Write-Host "Disabling Windows Update Scheduled Tasks"
-$paths = @(
+$disableUpdateTasks = @(
     '\Microsoft\Windows\InstallService\',
     '\Microsoft\Windows\UpdateOrchestrator\',
     '\Microsoft\Windows\UpdateAssistant\',
@@ -19,6 +19,9 @@ $paths = @(
     '\Microsoft\Windows\WindowsUpdate\',
     '\Microsoft\WindowsUpdate\'
 )
-foreach ($path in $paths) { 
-    Get-ScheduledTask -TaskPath "$path*" | Disable-ScheduledTask
+foreach ($task in $disableUpdateTasks) {
+    $result = Disable-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
+    if ($result -and $result.State -eq 'Disabled') {
+        Write-Host "Disabled: $task."
+    }
 }

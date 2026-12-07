@@ -11,7 +11,10 @@ $telemetryTasks = @(
     "\Microsoft\Windows\Maps\MapsUpdateTask"
 )
 foreach ($task in $telemetryTasks) {
-    Disable-ScheduledTask -TaskName $task
+    $result = Disable-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
+    if ($result -and $result.State -eq 'Disabled') {
+        Write-Host "Disabled: $task."
+    }
 }
 $telemetryServices = @("DiagTrack", "diagsvc", "WerSvc", "wercplsupport")
 foreach ($service in $telemetryServices) {

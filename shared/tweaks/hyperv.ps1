@@ -1,6 +1,6 @@
 Write-Host '-- Disabling Hyper-V' -ForegroundColor Magenta
 try {
-    Disable-WindowsOptionalFeature -FeatureName "Microsoft-Hyper-V-All" -Online -NoRestart -ErrorAction Stop
+    Disable-WindowsOptionalFeature -FeatureName "Microsoft-Hyper-V-All" -Online -NoRestart -ErrorAction Stop | Out-Null
     Write-Output "Successfully disabled the feature Microsoft-Hyper-V-All."
 }
 catch {

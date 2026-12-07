@@ -7,5 +7,8 @@ $experienceTelemetry = @(
     "\Microsoft\Windows\Application Experience\MareBackup"
 )
 foreach ($task in $experienceTelemetry) {
-    Disable-ScheduledTask -TaskName $task
+    $result = Disable-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
+    if ($result -and $result.State -eq 'Disabled') {
+        Write-Host "Disabled: $task."
+    }
 }
