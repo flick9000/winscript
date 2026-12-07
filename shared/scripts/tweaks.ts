@@ -1067,6 +1067,12 @@ document.addEventListener("DOMContentLoaded", function () {
         "verboselogon",
     ];
 
+    const modules = import.meta.glob("../tweaks/*.ps1", {
+        eager: true,
+        query: "?raw",
+        import: "default",
+    }) as Record<string, string>;
+
     checkboxItems.forEach((id) => {
         const checkbox = document.getElementById(id);
         if (!checkbox) return;
@@ -1074,7 +1080,9 @@ document.addEventListener("DOMContentLoaded", function () {
         checkbox.addEventListener("change", () => {
             removeScripts(id);
             if (checkbox instanceof HTMLInputElement && checkbox.checked) {
-                scripts[id]?.forEach((script) => addScript(id, script));
+                modules[`../tweaks/${id}.ps1`].split(/\r?\n/).forEach((tweak) => {
+                    addScript(id, tweak);
+                });
             }
         });
     });
