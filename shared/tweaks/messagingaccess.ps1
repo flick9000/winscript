@@ -1,2 +1,2 @@
-Write-Host '-- Disabling Messaging access' -ForegroundColor Magenta
+Write-Host '-- Disabling Messaging Access' -ForegroundColor Magenta
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat" /v "Value" /d "Deny" /t REG_SZ /f
