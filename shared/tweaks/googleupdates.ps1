@@ -1,3 +1,5 @@
 Write-Host '-- Disabling Google Updates' -ForegroundColor Magenta
-Set-Service -Name "gupdate" -StartupType Disabled
-Set-Service -Name "gupdatem" -StartupType Disabled
+$googleTasks = @("gupdate","gupdatem")
+foreach ($task in $googleTasks) {
+    Set-Service -Name $task -StartupType Disabled
+}
