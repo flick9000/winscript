@@ -1,2 +1,8 @@
 Write-Host '-- Disabling Fax and Scan' -ForegroundColor Magenta
-dism /Online /Disable-Feature /FeatureName:FaxServicesClientPackage | Out-Null; if ($LASTEXITCODE -eq 0) { Write-Host "Successfully removed the feature: FaxServicesClientPackage" } else { Write-Host "Feature not found: FaxServicesClientPackage" }
+try {
+    Disable-WindowsOptionalFeature -FeatureName "FaxServicesClientPackage" -Online -NoRestart -ErrorAction Stop
+    Write-Output "Successfully disabled the feature FaxServicesClientPackage"
+}
+catch {
+    Write-Output "Feature not found: FaxServicesClientPackage" 
+}
