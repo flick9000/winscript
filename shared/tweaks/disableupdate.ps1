@@ -3,7 +3,7 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUp
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d 1 /f
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /f
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" /v "DODownloadMode" /t REG_DWORD /d 99 /f
-Write-Host "Disabling Windows Update Services"
+Write-Host "Disabling Windows Update services."
 $updateServices = @("BITS", "wuauserv", "UsoSvc", "WaaSMedicSvc")
 foreach ($service in $updateServices) {
     Stop-Service -Name $service -Force
@@ -11,7 +11,7 @@ foreach ($service in $updateServices) {
     Write-Host "Set service '$service' startup type to disabled."
 }
 Remove-Item -Path "$env:SystemDrive\Windows\SoftwareDistribution\Download\*" -Recurse -Force
-Write-Host "Disabling Windows Update Scheduled Tasks"
+Write-Host "Disabling Windows Update scheduled tasks."
 $disableUpdateTasks = @(
     '\Microsoft\Windows\InstallService\',
     '\Microsoft\Windows\UpdateOrchestrator\',

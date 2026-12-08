@@ -18,7 +18,7 @@ $defaultUpdateTasks = @(
     '\Microsoft\Windows\WindowsUpdate\',
     '\Microsoft\WindowsUpdate\'
 )
-foreach ($task in $defaultUpdateTasks) { 
+foreach ($task in $defaultUpdateTasks) {
     Get-ScheduledTask -TaskPath "$task*" | Enable-ScheduledTask
     Write-Host "Restored Windows Update task: '$task'."
 }

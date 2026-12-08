@@ -1,4 +1,4 @@
-Write-Host '-- Resetting Network' -ForegroundColor Magenta
+Write-Host '-- Resetting the Network' -ForegroundColor Magenta
 ipconfig /flushdns | Out-Null
 Write-Host "Flushed the DNS Resolver Cache."
 ipconfig /release | Out-Null

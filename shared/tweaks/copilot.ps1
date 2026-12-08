@@ -1,8 +1,7 @@
 Write-Host '-- Removing Copilot' -ForegroundColor Magenta
 if (-not (Get-AppxPackage "*Microsoft.CoPilot*")) {
-    Write-Host "Microsoft Copilot already uninstalled."
-}
-else {
+    Write-Host "Microsoft Copilot is already uninstalled."
+} else {
     Get-AppxPackage "*Microsoft.CoPilot*" -AllUsers | Remove-AppxPackage -AllUsers
     Write-Host "Uninstalled Microsoft Copilot."
 }

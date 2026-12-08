@@ -3,7 +3,7 @@ $result = Disable-ScheduledTask -TaskName "\Adobe Acrobat Update Task" -ErrorAct
 if ($result -and $result.State -eq 'Disabled') {
     Write-Host "Disabled: \Adobe Acrobat Update Task."
 }
-$adobeTasks = @("AdobeARMservice","adobeupdateservice")
+$adobeTasks = @("AdobeARMservice", "adobeupdateservice")
 foreach ($task in $adobeTasks) {
     Set-Service -Name $task -StartupType Disabled
     Write-Host "Set service '$task' startup type to disabled."

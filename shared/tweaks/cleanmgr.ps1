@@ -1,3 +1,3 @@
-Write-Host '-- Running Disk Clean-up' -ForegroundColor Magenta
+Write-Host '-- Running Disk Cleanup' -ForegroundColor Magenta
 cleanmgr /verylowdisk
-Write-Host "Completed disk clean-up."
+Write-Host "Completed Disk Cleanup."

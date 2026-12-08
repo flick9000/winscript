@@ -1,3 +1,3 @@
-Write-Host '-- Emptying Recycle Bin' -ForegroundColor Magenta
+Write-Host '-- Emptying the Recycle Bin' -ForegroundColor Magenta
 Clear-RecycleBin -Force
-Write-Host "Emptied the recycle bin."
+Write-Host "Emptied the Recycle Bin."

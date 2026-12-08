@@ -1,9 +1,9 @@
-Write-Host "-- Uninstalling OneDrive" -ForegroundColor Magenta
+Write-Host '-- Uninstalling OneDrive' -ForegroundColor Magenta
 Stop-Process -Name OneDrive, FileCoAuth -Force
 $onedriveUninstaller = "$env:SystemRoot\System32\OneDriveSetup.exe"
 if (Test-Path $onedriveUninstaller) {
     Start-Process -FilePath $onedriveUninstaller -ArgumentList "/uninstall" -Wait
-    Write-Host "Uninstalled OneDrive using official installer."
+    Write-Host "Uninstalled OneDrive using the official installer."
 }
 $onedrivePaths = @(
     "$env:LOCALAPPDATA\OneDrive",
@@ -17,7 +17,7 @@ $onedrivePaths = @(
 foreach ($path in $onedrivePaths) {
     if (Test-Path -Path $path) {
         Remove-Item -Path $path -Recurse -Force
-        Write-Host "Removed $path."
+        Write-Host "Removed: $path."
     }
 }
 Remove-Item "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\OneDrive*.lnk" -Force

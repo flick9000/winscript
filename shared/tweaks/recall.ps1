@@ -2,9 +2,8 @@ Write-Host '-- Removing Recall' -ForegroundColor Magenta
 try {
     Disable-WindowsOptionalFeature -FeatureName "Recall" -Online -NoRestart -ErrorAction Stop | Out-Null
     Write-Host "Removed the Recall feature."
-}
-catch {
-    Write-Host "Feature not found." 
+} catch {
+    Write-Host "Feature not found."
 }
 $recallTasks = @('\Microsoft\Windows\WindowsAI\*', '\Microsoft\Windows\Recall\*')
 foreach ($taskPath in $recallTasks) {
@@ -13,12 +12,11 @@ foreach ($taskPath in $recallTasks) {
         if ($tasks) {
             $tasks | Unregister-ScheduledTask -Confirm:$false -ErrorAction Stop
             $taskCount = ($tasks | Measure-Object).Count
-            Write-Host "Removed $taskCount task(s) from: $taskPath" -ForegroundColor Magenta
-        } 
+            Write-Host "Removed $taskCount task(s) from: $taskPath." -ForegroundColor Magenta
+        }
+    } catch {
+        Write-Host "Could not remove tasks from: $taskPath." -ForegroundColor Red
     }
-    catch {
-        Write-Host "Could not remove tasks from: $taskPath" -ForegroundColor Red
-    } 
 }
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI" /v "DisableAIDataAnalysis" /t REG_DWORD /d 1 /f
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI" /v "AllowRecallEnablement" /t REG_DWORD /d 0 /f

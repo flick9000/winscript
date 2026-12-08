@@ -19,10 +19,9 @@ foreach ($package in $aiPackages) {
             $removed = $true
         }
         if ($removed) {
-            Write-Host "Removed: $package"
+            Write-Host "Removed: $package."
         }
-    }
-    catch {
-        Write-Host "Could not remove: $package" -ForegroundColor Red
+    } catch {
+        Write-Host "Could not remove: $package."
     }
 }

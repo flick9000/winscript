@@ -1,2 +1,2 @@
-Write-Host '-- Deleting Default0 User' -ForegroundColor Magenta
+Write-Host '-- Deleting the defaultuser0 Account' -ForegroundColor Magenta
 Remove-LocalUser -Name "defaultuser0"

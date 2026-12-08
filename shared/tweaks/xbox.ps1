@@ -12,10 +12,10 @@ foreach ($package in $xboxPackages) {
     $package = Get-AppxPackage $package -AllUsers
     if ($package) {
         $package | Remove-AppxPackage -AllUsers
-        Write-Host "Removed: $($package.Name)"
+        Write-Host "Removed: $($package.Name)."
     }
 }
-$xboxServices = @("XblAuthManager","XblGameSave","XboxGipSvc","XboxNetApiSvc")
+$xboxServices = @("XblAuthManager", "XblGameSave", "XboxGipSvc", "XboxNetApiSvc")
 foreach ($service in $xboxServices) {
     Set-Service -Name $service -StartupType Manual
     Write-Host "Set service '$service' startup type to manual."

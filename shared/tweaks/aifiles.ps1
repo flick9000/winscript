@@ -10,10 +10,9 @@ foreach ($path in $aiPaths) {
     if (Test-Path $path) {
         try {
             Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
-            Write-Host "Removed: $path"
-        }
-        catch {
-            Write-Host "Could not remove: $path" -ForegroundColor Red
+            Write-Host "Removed: $path."
+        } catch {
+            Write-Host "Could not remove: $path." -ForegroundColor Red
         }
     }
 }
