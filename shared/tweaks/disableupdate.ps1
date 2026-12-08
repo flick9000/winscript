@@ -10,7 +10,7 @@ foreach ($service in $updateServices) {
     reg add "HKLM\SYSTEM\CurrentControlSet\Services\$service" /v Start /t REG_DWORD /d 4 /f | Out-Null
     Write-Host "Set service '$service' startup type to disabled."
 }
-Remove-Item -Path "$env:SystemDrive\Windows\SoftwareDistribution\Download\*" -Recurse -Force
+Remove-Item -Path "$Env:SystemRoot\SoftwareDistribution\Download\*" -Recurse -Force
 Write-Host "Disabling Windows Update scheduled tasks."
 $disableUpdateTasks = @(
     '\Microsoft\Windows\InstallService\',

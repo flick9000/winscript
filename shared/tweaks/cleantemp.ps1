@@ -1,8 +1,8 @@
 Write-Host '-- Deleting Temp Files' -ForegroundColor Magenta
 $tempFolders = @(
-    "$env:SystemDrive\Windows\Temp\*",
+    "$Env:SystemRoot\Temp\*",
     "$env:LOCALAPPDATA\Temp\*",
-    "$env:SystemDrive\Windows\Prefetch\*"
+    "$Env:SystemRoot\Prefetch\*"
 )
 foreach ($folder in $tempFolders) {
     Remove-Item -Path $folder -Recurse -Force
