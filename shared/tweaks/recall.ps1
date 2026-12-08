@@ -12,7 +12,7 @@ foreach ($taskPath in $recallTasks) {
         if ($tasks) {
             $tasks | Unregister-ScheduledTask -Confirm:$false -ErrorAction Stop
             $taskCount = ($tasks | Measure-Object).Count
-            Write-Host "Removed $taskCount task(s) from: $taskPath." -ForegroundColor Magenta
+            Write-Host "Removed $taskCount task(s) from: $taskPath."
         }
     } catch {
         Write-Host "Could not remove tasks from: $taskPath."
