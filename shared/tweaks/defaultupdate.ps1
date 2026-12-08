@@ -18,9 +18,7 @@ $defaultUpdateTasks = @(
     '\Microsoft\Windows\WindowsUpdate\',
     '\Microsoft\WindowsUpdate\'
 )
-foreach ($path in $defaultUpdateTasks) { 
-    Get-ScheduledTask -TaskPath "$path*" | Enable-ScheduledTask
+foreach ($task in $defaultUpdateTasks) { 
+    Get-ScheduledTask -TaskPath "$task*" | Enable-ScheduledTask
     Write-Host "Restored Windows Update task: '$task'."
 }
-Write-Host "Resetting Windows local security policies to default"
-secedit /configure /cfg "$Env:SystemRoot\inf\defltbase.inf" /db defltbase.sdb
