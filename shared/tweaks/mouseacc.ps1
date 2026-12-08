@@ -1,4 +1,4 @@
 Write-Host '-- Disabling Mouse Acceleration' -ForegroundColor Magenta
-reg add "HKCU\Control Panel\Mouse" /v "MouseSpeed" /t REG_SZ /d 0 /f
-reg add "HKCU\Control Panel\Mouse" /v "MouseThreshold1" /t REG_SZ /d 0 /f
-reg add "HKCU\Control Panel\Mouse" /v "MouseThreshold2" /t REG_SZ /d 0 /f
+Set-RegValue -Path 'HKCU\Control Panel\Mouse' -Name 'MouseSpeed' -Value 0 -Type REG_SZ
+Set-RegValue -Path 'HKCU\Control Panel\Mouse' -Name 'MouseThreshold1' -Value 0 -Type REG_SZ
+Set-RegValue -Path 'HKCU\Control Panel\Mouse' -Name 'MouseThreshold2' -Value 0 -Type REG_SZ

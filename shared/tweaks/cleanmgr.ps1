@@ -3,7 +3,7 @@ $categories = 'Temporary Files', 'Recycle Bin', 'Update Cleanup', 'Thumbnail Cac
 $path = 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches'
 
 foreach ($category in $categories) { 
-    reg add "$path\$category" /v "StateFlags$number" /t REG_DWORD /d 2 /f | Out-Null
+    Set-RegValue -Path "$path\$category" -Name "StateFlags$number" -Value 2
 }
 Start-Process cleanmgr "/sagerun:$number" -Wait
 foreach ($category in $categories) { 

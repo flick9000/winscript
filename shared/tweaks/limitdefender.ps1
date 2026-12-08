@@ -1,3 +1,3 @@
 Write-Host '-- Limiting Windows Defender Usage' -ForegroundColor Magenta
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan" /v "AvgCPULoadFactor" /t REG_DWORD /d 25 /f
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan" /v "ScanAvgCPULoadFactor" /t REG_DWORD /d 25 /f
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan' -Name 'AvgCPULoadFactor' -Value 25
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan' -Name 'ScanAvgCPULoadFactor' -Value 25

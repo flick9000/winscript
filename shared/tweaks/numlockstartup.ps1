@@ -1,2 +1,2 @@
 Write-Host '-- Disabling Num Lock on Startup' -ForegroundColor Magenta
-reg add "HKCU\Control Panel\Keyboard" /v "InitialKeyboardIndicators" /t REG_SZ /d 0 /f
+Set-RegValue -Path 'HKCU\Control Panel\Keyboard' -Name 'InitialKeyboardIndicators' -Value 0 -Type REG_SZ

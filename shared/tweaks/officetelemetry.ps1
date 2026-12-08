@@ -1,22 +1,22 @@
 Write-Host '-- Disabling Office Telemetry' -ForegroundColor Magenta
-reg add "HKCU\Software\Microsoft\Office\15.0\Outlook\Options\Mail" /v "EnableLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\16.0\Outlook\Options\Mail" /v "EnableLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\15.0\Outlook\Options\Calendar" /v "EnableCalendarLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\16.0\Outlook\Options\Calendar" /v "EnableCalendarLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\15.0\Word\Options" /v "EnableLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\16.0\Word\Options" /v "EnableLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Policies\Microsoft\Office\15.0\OSM" /v "EnableLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Policies\Microsoft\Office\16.0\OSM" /v "EnableLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Policies\Microsoft\Office\15.0\OSM" /v "EnableUpload" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Policies\Microsoft\Office\16.0\OSM" /v "EnableUpload" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\Common\ClientTelemetry" /v "DisableTelemetry" /t REG_DWORD /d 1 /f
-reg add "HKCU\Software\Microsoft\Office\16.0\Common\ClientTelemetry" /v "DisableTelemetry" /t REG_DWORD /d 1 /f
-reg add "HKCU\Software\Microsoft\Office\Common\ClientTelemetry" /v "VerboseLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\16.0\Common\ClientTelemetry" /v "VerboseLogging" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\15.0\Common" /v "QMEnable" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\16.0\Common" /v "QMEnable" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\15.0\Common\Feedback" /v "Enabled" /t REG_DWORD /d 0 /f
-reg add "HKCU\Software\Microsoft\Office\16.0\Common\Feedback" /v "Enabled" /t REG_DWORD /d 0 /f
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\15.0\Outlook\Options\Mail' -Name 'EnableLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Outlook\Options\Mail' -Name 'EnableLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\15.0\Outlook\Options\Calendar' -Name 'EnableCalendarLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Outlook\Options\Calendar' -Name 'EnableCalendarLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\15.0\Word\Options' -Name 'EnableLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Word\Options' -Name 'EnableLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Policies\Microsoft\Office\15.0\OSM' -Name 'EnableLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Policies\Microsoft\Office\16.0\OSM' -Name 'EnableLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Policies\Microsoft\Office\15.0\OSM' -Name 'EnableUpload' -Value 0
+Set-RegValue -Path 'HKCU\Software\Policies\Microsoft\Office\16.0\OSM' -Name 'EnableUpload' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\Common\ClientTelemetry' -Name 'DisableTelemetry' -Value 1
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Common\ClientTelemetry' -Name 'DisableTelemetry' -Value 1
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\Common\ClientTelemetry' -Name 'VerboseLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Common\ClientTelemetry' -Name 'VerboseLogging' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\15.0\Common' -Name 'QMEnable' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Common' -Name 'QMEnable' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\15.0\Common\Feedback' -Name 'Enabled' -Value 0
+Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Common\Feedback' -Name 'Enabled' -Value 0
 $officeTasks = @(
     "\Microsoft\Office\OfficeTelemetryAgentFallBack",
     "\Microsoft\Office\OfficeTelemetryAgentLogOn",

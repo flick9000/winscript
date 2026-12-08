@@ -1,3 +1,3 @@
 Write-Host '-- Disabling Biometrics (Breaks Windows Hello)' -ForegroundColor Magenta
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Biometrics" /v "Enabled" /t REG_DWORD /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Biometrics\Credential Provider" /v "Enabled" /t "REG_DWORD" /d 0 /f
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Biometrics' -Name 'Enabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Biometrics\Credential Provider' -Name 'Enabled' -Value 0

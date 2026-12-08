@@ -1,16 +1,16 @@
 Write-Host '-- Debloating Brave' -ForegroundColor Magenta
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveRewardsDisabled" /t "REG_DWORD" /d 1 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveWalletDisabled" /t "REG_DWORD" /d 1 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveAIChatEnabled" /t "REG_DWORD" /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveStatsPingEnabled" /t "REG_DWORD" /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveNewsDisabled" /t "REG_DWORD" /d 1 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveTalkDisabled" /t "REG_DWORD" /d 1 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BravePlaylistEnabled" /t "REG_DWORD" /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveSpeedreaderEnabled" /t "REG_DWORD" /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveWaybackMachineEnabled" /t "REG_DWORD" /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "TorDisabled" /t "REG_DWORD" /d 1 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "IPFSEnabled" /t "REG_DWORD" /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveP3AEnabled" /t "REG_DWORD" /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "BraveWebDiscoveryEnabled" /t "REG_DWORD" /d 0 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "GenAILocalFoundationalModelSettings" /t "REG_DWORD" /d 1 /f
-reg add "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" /v "DevToolsGenAiSettings" /t "REG_DWORD" /d 1 /f
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveRewardsDisabled' -Value 1
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveWalletDisabled' -Value 1
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveAIChatEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveStatsPingEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveNewsDisabled' -Value 1
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveTalkDisabled' -Value 1
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BravePlaylistEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveSpeedreaderEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveWaybackMachineEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'TorDisabled' -Value 1
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'IPFSEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveP3AEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'BraveWebDiscoveryEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'GenAILocalFoundationalModelSettings' -Value 1
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\BraveSoftware\Brave' -Name 'DevToolsGenAiSettings' -Value 1

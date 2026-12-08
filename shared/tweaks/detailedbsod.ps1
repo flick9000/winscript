@@ -1,2 +1,2 @@
 Write-Host '-- Enabling Detailed BSOD' -ForegroundColor Magenta
-reg add "HKLM\System\CurrentControlSet\Control\CrashControl" /v "DisplayParameters" /t REG_DWORD /d 1 /f
+Set-RegValue -Path 'HKLM\System\CurrentControlSet\Control\CrashControl' -Name 'DisplayParameters' -Value 1

@@ -5,4 +5,4 @@ if (-not (Get-AppxPackage "*WebExperience*")) {
     Get-AppxPackage "*WebExperience*" -AllUsers | Remove-AppxPackage -AllUsers
     Write-Host "Uninstalled the Widgets package."
 }
-reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy" /f
+Set-RegValue -Path 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy' -Name '' -Value '' -Type REG_SZ

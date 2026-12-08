@@ -1,2 +1,2 @@
 Write-Host '-- Disabling Internet Access to Windows DRM' -ForegroundColor Magenta
-reg add "HKLM\SOFTWARE\Policies\Microsoft\WMDRM" /v "DisableOnline" /t REG_DWORD /d 1 /f
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\WMDRM' -Name 'DisableOnline' -Value 1

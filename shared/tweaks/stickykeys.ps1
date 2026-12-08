@@ -1,2 +1,2 @@
 Write-Host '-- Disabling Sticky Keys' -ForegroundColor Magenta
-reg add "HKCU\Control Panel\Accessibility\StickyKeys" /v "Flags" /t REG_SZ /d 506 /f
+Set-RegValue -Path 'HKCU\Control Panel\Accessibility\StickyKeys' -Name 'Flags' -Value 506 -Type REG_SZ

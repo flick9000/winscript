@@ -11,10 +11,10 @@
             <pre><code class="language-powershell" is:raw>if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { Clear-Host; Write-Host "This script requires administrator privileges."`n"Please run WinScript as an administrator." -ForegroundColor Red; pause ; exit } else { Clear-Host }</code></pre>
             <pre><code class="language-powershell" /> </pre>
         </div>
-
         <div class="restore-container">
             <pre><code class="language-powershell">Write-Host "-- Creating a restore point" -ForegroundColor Magenta</code></pre>
             <pre><code class="language-powershell">Enable-ComputerRestore -Drive $env:SystemDrive ; Checkpoint-Computer -Description "RestorePoint1" -RestorePointType "MODIFY_SETTINGS"</code></pre>
+            <pre><code class="language-powershell" /> </pre>
         </div>
         <div class="chocolatey-container">
             <pre><code class="language-powershell">Write-Host "-- Installing Chocolatey" -ForegroundColor Magenta</code></pre>
@@ -24,10 +24,18 @@
             <pre><code class="language-powershell">Write-Host "-- Updating Winget" -ForegroundColor Magenta</code></pre>
             <pre><code id="wingetUpgrade" class="language-powershell" /></pre>
             <pre><code class="language-powershell" />winget settings --enable BypassCertificatePinningForMicrosoftStore<code /></pre>
+            <pre><code class="language-powershell" /> </pre>
         </div>
         <div class="debloat-container">
             <pre><code class="language-powershell">Write-Host "-- Removing Selected Apps" -ForegroundColor Magenta</code></pre>
             <pre><code id="debloatScript" class="language-powershell" /></pre>
+            <pre><code class="language-powershell" /> </pre>
+        </div>
+        <div class="helpers-container">
+            <pre><code class="language-powershell"># Helper functions</code></pre>
+            <pre><code class="language-powershell" is:raw>function Set-RegValue { param([Parameter(Mandatory)][string]$Path,[Parameter(Mandatory)][AllowEmptyString()][string]$Name,[AllowNull()][AllowEmptyString()]$Value,[ValidateSet('REG_SZ','REG_DWORD','REG_QWORD','REG_EXPAND_SZ','REG_MULTI_SZ','REG_BINARY')][string]$Type='REG_DWORD'); $Path=$Path -replace '^([A-Z]+):','$1'; $n = @(if ($Name -in '','(Default)') {'/ve'} else {'/v',$Name}); $out = reg add $Path @n /t $Type /d $(if ($null -eq $Value -or ($Value -is [string] -and $Value -eq '')) {if ($PSVersionTable.PSVersion.Major -ge 7) {''} else {'""'}} else {$Value}) /f 2>&1; if ($LASTEXITCODE -ne 0) { Write-Host "Failed to set '$Path\$Name' to '$Value': $out" -ForegroundColor Red } else { Write-Host "Set '$Path\$Name' to '$Value'" } }</code></pre>
+            <pre><code class="language-powershell" is:raw>function Set-RegValues { param([hashtable[]]$Values); foreach ($v in $Values) { Set-RegValue @v } }</code></pre>
+            <pre><code class="language-powershell" /> </pre>
         </div>
         <div class="scripts-container">
             <pre><code class="allScripts" /></pre>

@@ -1,2 +1,2 @@
 Write-Host '-- Disabling Notification Tray' -ForegroundColor Magenta
-reg add "HKCU\Software\Policies\Microsoft\Windows\Explorer" /v "DisableNotificationCenter" /d 1 /t REG_DWORD /f
+Set-RegValue -Path 'HKCU\Software\Policies\Microsoft\Windows\Explorer' -Name 'DisableNotificationCenter' -Value 1

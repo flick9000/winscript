@@ -1,2 +1,2 @@
 Write-Host '-- Disabling Optimizations for Windowed Games' -ForegroundColor Magenta
-reg add "HKCU\Software\Microsoft\DirectX\UserGpuPreferences" /v "DirectXUserGlobalSettings" /t REG_SZ /d "SwapEffectUpgradeEnable=0;" /f
+Set-RegValue -Path 'HKCU\Software\Microsoft\DirectX\UserGpuPreferences' -Name 'DirectXUserGlobalSettings' -Value 'SwapEffectUpgradeEnable=0;' -Type REG_SZ

@@ -1,2 +1,2 @@
 Write-Host '-- Disabling Media Player Telemetry' -ForegroundColor Magenta
-reg add "HKCU\Software\Microsoft\MediaPlayer\Preferences" /v "UsageTracking" /t REG_DWORD /d 0 /f
+Set-RegValue -Path 'HKCU\Software\Microsoft\MediaPlayer\Preferences' -Name 'UsageTracking' -Value 0

@@ -1,3 +1,3 @@
 Write-Host '-- Removing Mouse Hover and Menu Delays' -ForegroundColor Magenta
-reg add "HKCU\Control Panel\Desktop" /v "MenuShowDelay" /t REG_SZ /d 0 /f
-reg add "HKCU\Control Panel\Mouse" /v "MouseHoverTime" /t REG_SZ /d 0 /f
+Set-RegValue -Path 'HKCU\Control Panel\Desktop' -Name 'MenuShowDelay' -Value 0 -Type REG_SZ
+Set-RegValue -Path 'HKCU\Control Panel\Mouse' -Name 'MouseHoverTime' -Value 0 -Type REG_SZ
