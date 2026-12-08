@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "driverupdates",
 
         "locationaccess",
-        "cameraccess",
+        "cameraaccess",
         "microphoneaccess",
         "systemaccess",
         "accinfoaccess",
