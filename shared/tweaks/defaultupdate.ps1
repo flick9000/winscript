@@ -7,7 +7,7 @@ Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching" -R
 Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" -Recurse -Force
 $defaultUpdateServices = @("bits", "wuauserv", "usosvc", "WaaSMedicSvc")
 foreach ($service in $defaultUpdateServices) {
-    Set-Service -Name $service -StartupType Manual
+    reg add "HKLM\SYSTEM\CurrentControlSet\Services\$service" /v Start /t REG_DWORD /d 3 /f | Out-Null
     Write-Host "Restored Windows Update service: '$service'."
 }
 $defaultUpdateTasks = @(

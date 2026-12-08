@@ -7,7 +7,7 @@ Write-Host "Disabling Windows Update Services"
 $updateServices = @("BITS", "wuauserv", "UsoSvc", "WaaSMedicSvc")
 foreach ($service in $updateServices) {
     Stop-Service -Name $service -Force
-    Set-Service -Name $service -StartupType Disabled
+    reg add "HKLM\SYSTEM\CurrentControlSet\Services\$service" /v Start /t REG_DWORD /d 4 /f | Out-Null
     Write-Host "Set service '$service' startup type to disabled."
 }
 Remove-Item -Path "$env:SystemDrive\Windows\SoftwareDistribution\Download\*" -Recurse -Force
