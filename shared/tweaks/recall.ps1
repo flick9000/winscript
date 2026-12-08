@@ -15,7 +15,7 @@ foreach ($taskPath in $recallTasks) {
             Write-Host "Removed $taskCount task(s) from: $taskPath." -ForegroundColor Magenta
         }
     } catch {
-        Write-Host "Could not remove tasks from: $taskPath." -ForegroundColor Red
+        Write-Host "Could not remove tasks from: $taskPath."
     }
 }
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI" /v "DisableAIDataAnalysis" /t REG_DWORD /d 1 /f

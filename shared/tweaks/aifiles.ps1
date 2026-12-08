@@ -12,7 +12,7 @@ foreach ($path in $aiPaths) {
             Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
             Write-Host "Removed: $path."
         } catch {
-            Write-Host "Could not remove: $path." -ForegroundColor Red
+            Write-Host "Could not remove: $path."
         }
     }
 }
