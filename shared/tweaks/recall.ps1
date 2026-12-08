@@ -3,7 +3,7 @@ try {
     Disable-WindowsOptionalFeature -FeatureName "Recall" -Online -NoRestart -ErrorAction Stop | Out-Null
     Write-Host "Removed the Recall feature."
 } catch {
-    Write-Host "Feature not found."
+    Write-Host "Feature not found: Recall."
 }
 $recallTasks = @('\Microsoft\Windows\WindowsAI\*', '\Microsoft\Windows\Recall\*')
 foreach ($taskPath in $recallTasks) {
