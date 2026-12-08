@@ -1,3 +1,3 @@
 Write-Host '-- Running Disk Clean-up' -ForegroundColor Magenta
-cleanmgr /verylowdisk /sagerun:5
+cleanmgr /verylowdisk
 Write-Host "Completed disk clean-up."
