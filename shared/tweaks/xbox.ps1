@@ -8,12 +8,6 @@ $xboxPackages = @(
     "Microsoft.XboxSpeechToTextOverlay",
     "Microsoft.GamingApp"
 )
-foreach ($package in $xboxPackages) {
-    $package = Get-AppxPackage $package -AllUsers
-    if ($package) {
-        $package | Remove-AppxPackage -AllUsers
-        Write-Host "Removed: $($package.Name)."
-    }
-}
+Remove-Packages -Packages $xboxPackages
 $xboxServices = @("XblAuthManager", "XblGameSave", "XboxGipSvc", "XboxNetApiSvc")
 Set-ServiceStartup -Name $xboxServices -Type Manual

@@ -1,10 +1,5 @@
 Write-Host '-- Removing Copilot' -ForegroundColor Magenta
-if (-not (Get-AppxPackage "*Microsoft.CoPilot*")) {
-    Write-Host "Microsoft Copilot is already uninstalled."
-} else {
-    Get-AppxPackage "*Microsoft.CoPilot*" -AllUsers | Remove-AppxPackage -AllUsers
-    Write-Host "Uninstalled Microsoft Copilot."
-}
+Remove-Packages -Packages "*Microsoft.CoPilot*"
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot' -Name 'TurnOffWindowsCopilot' -Value 1
 Set-RegValue -Path 'HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot' -Name 'TurnOffWindowsCopilot' -Value 1
 Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings' -Name 'AutoOpenCopilotLargeScreens' -Value 0

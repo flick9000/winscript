@@ -82,7 +82,7 @@ const { title, desc, icon, id, apps, offText, onText } = Astro.props;
 
             const command =
                 allSelectedAppIds.length > 0
-                    ? `@(${allSelectedAppIds}) | ForEach-Object { $pkg = Get-AppxPackage $_; if ($pkg) { $pkg | Remove-AppxPackage; Write-Host "Removed: $_" } }`
+                    ? `$debloatIds = @(${allSelectedAppIds}); Remove-Packages -Packages $debloatIds`
                     : "";
 
             debloatScript.textContent = command;
