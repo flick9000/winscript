@@ -1,178 +1,58 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const parentDiv = document.querySelector(".allScripts");
+    function addScript(content: string, className = "script", container: HTMLElement | null) {
+        if (!container) return;
 
-    function addScript(className: string, scriptContent: string) {
-        const newDiv = document.createElement("div");
-        const codeElement = document.createElement("code");
+        const wrapper = document.createElement("div");
+        wrapper.className = className;
 
-        newDiv.className = className;
-        codeElement.className = "language-powershell";
-        codeElement.textContent = scriptContent;
+        const code = document.createElement("code");
+        code.className = "language-powershell";
+        code.textContent = content;
 
-        newDiv.appendChild(codeElement);
-        parentDiv?.appendChild(newDiv);
-        (window as any).hljs.highlightElement(codeElement);
+        wrapper.appendChild(code);
+        container.appendChild(wrapper);
+        window.hljs?.highlightElement(code);
     }
 
-    function removeScripts(className: string) {
-        parentDiv?.querySelectorAll(`.${className}`).forEach((el) => el.remove());
+    function removeScripts(className: string, container: HTMLElement) {
+        container?.querySelectorAll(`.${className}`).forEach((el) => el.remove());
     }
 
-    const checkboxItems = [
-        "microsoftstore",
-        "msstoreupdates",
-        "onedrive",
-        "debloatedge",
-        "debloatbrave",
-        "edge",
-        "copilot",
-        "widgets",
-        "taskbarwidgets",
-        "thirdparty",
-        "extensions",
-        "msapps",
-        "xbox",
-        "recall",
-        "clicktodo",
-        "notepadrewrite",
-        "paintai",
-        "aiappxpackages",
-        "aifiles",
-        "iexplorer",
-        "hyperv",
-        "faxscan",
-        "mediaplayer",
-        "wsearch",
-        "wtelemetry",
-        "wsearchtelemetry",
-        "officetelemetry",
-        "appexperience",
-        "windowsdrm",
-        "cloudbasedspeech",
-        "wfeedback",
-        "handwriting",
-        "targetads",
-
-        "adobetelemetry",
-        "nvidiatelemetry",
-        "vscodetelemetry",
-        "mediatelemetry",
-        "powershelltelemetry",
-        "ccleanertelemetry",
-        "googleupdates",
-        "adobeupdates",
-        "defaultupdate",
-        "securityupdate",
-        "disableupdate",
-        "deliveryoptimization",
-        "meteredconnection",
-        "driverupdates",
-
-        "locationaccess",
-        "cameraaccess",
-        "microphoneaccess",
-        "systemaccess",
-        "accinfoaccess",
-        "contactsaccess",
-        "callhistoryaccess",
-        "messagingaccess",
-        "notificationaccess",
-        "emailaccess",
-        "tasksaccess",
-        "diagaccess",
-        "voiceactivationaccess",
-        "phoneaccess",
-        "trustedaccess",
-        "calendaraccess",
-        "motionaccess",
-        "radioaccess",
-        "screenshotborderaccess",
-        "recordingsaccess",
-        "aigenerationaccess",
-        "updatepause",
-        "wpbt",
-        "backgroundapps",
-        "bitlocker",
-        "cloudsync",
-        "notificationtray",
-        "activityfeed",
-        "automap",
-        "default0user",
-        "lockscreencamera",
-        "biometrics",
-
-        "googledns",
-        "cloudflaredns",
-        "quad9dns",
-        "opendns",
-        "adguardns",
-
-        "cleantemp",
-        "cleanmgr",
-        "emptyrecycle",
-        "browserhistory",
-        "sfc",
-        "dism",
-        "resetnetwork",
-
-        "balanced",
-        "highperformance",
-        "ultimateperformance",
-        "powermanagement",
-        "usbsuspending",
-        "disktimeout",
-        "manualservices",
-        "transparency",
-        "mousedelay",
-        "hags",
-        "ipv6",
-        "storagesense",
-        "faststartup",
-        "disablehibernation",
-        "limitdefender",
-        "coreisolation",
-        "disableprefetch",
-
-        "fullscreenoptimizations",
-        "windowedoptimizations",
-        "mouseacc",
-        "gamemode",
-        "gamebar",
-
-        "darkmode",
-        "filextensions",
-        "hiddenfiles",
-        "classicmenu",
-        "endtask",
-        "recentapps",
-        "settingshome",
-        "homegallery",
-        "mpo",
-        "utctime",
-        "taskbarleft",
-        "stickykeys",
-        "numlockstartup",
-        "snapflyout",
-        "detailedbsod",
-        "verboselogon",
-    ];
-
-    const modules = import.meta.glob("../tweaks/*.ps1", {
+    const helpers = import.meta.glob("../helpers/*.ps1", {
         eager: true,
         query: "?raw",
         import: "default",
     }) as Record<string, string>;
 
+    const helpersContainer = document.getElementById("helperFunctions") as HTMLElement;
+    for (const [path, content] of Object.entries(helpers)) {
+        addScript(content, "helper-function", helpersContainer);
+    }
+
+    const tweaks = import.meta.glob("../tweaks/*.ps1", {
+        eager: true,
+        query: "?raw",
+        import: "default",
+    }) as Record<string, string>;
+
+    const checkboxItems = Object.keys(tweaks).map(
+        (tweak) =>
+            tweak
+                .split(/[/\\]/)
+                .pop()
+                ?.replace(/\.ps1$/i, "") ?? "",
+    );
+
+    const scriptsContainer = document.querySelector(".allScripts") as HTMLElement;
     checkboxItems.forEach((id) => {
         const checkbox = document.getElementById(id);
         if (!checkbox) return;
 
         checkbox.addEventListener("change", () => {
-            removeScripts(id);
+            removeScripts(id, scriptsContainer);
             if (checkbox instanceof HTMLInputElement && checkbox.checked) {
-                modules[`../tweaks/${id}.ps1`].split(/\r?\n/).forEach((tweak) => {
-                    addScript(id, tweak);
-                });
+                let content = tweaks[`../tweaks/${id}.ps1`];
+                addScript(content, id, scriptsContainer);
             }
         });
     });
@@ -186,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 document
                     .querySelectorAll(`input[type="radio"][name="${groupName}"]`)
                     .forEach((otherRadio) => {
-                        if (otherRadio !== radio) removeScripts(otherRadio.id);
+                        if (otherRadio !== radio) removeScripts(otherRadio.id, scriptsContainer);
                     });
             }
         });
