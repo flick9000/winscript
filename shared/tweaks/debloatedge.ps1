@@ -30,4 +30,3 @@ Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'TabServicesEna
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'DefaultBrowserSettingEnabled' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ShowAcrobatSubscriptionButton' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'DefaultBrowserSettingsCampaignEnabled' -Value 0
-Write-Host "Disabled Edge telemetry, Copilot, ads, and unwanted features."

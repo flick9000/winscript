@@ -16,7 +16,4 @@ foreach ($package in $xboxPackages) {
     }
 }
 $xboxServices = @("XblAuthManager", "XblGameSave", "XboxGipSvc", "XboxNetApiSvc")
-foreach ($service in $xboxServices) {
-    Set-Service -Name $service -StartupType Manual
-    Write-Host "Set service '$service' startup type to manual."
-}
+Set-ServiceStartup -Name $xboxServices -Type Manual

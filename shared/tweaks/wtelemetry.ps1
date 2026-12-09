@@ -17,11 +17,7 @@ foreach ($task in $telemetryTasks) {
     }
 }
 $telemetryServices = @("DiagTrack", "diagsvc", "WerSvc", "wercplsupport")
-foreach ($service in $telemetryServices) {
-    Stop-Service -Name $service -Force
-    Set-Service -Name $service -StartupType Manual
-    Write-Host "Set service '$service' startup type to manual."
-}
+Set-ServiceStartup -Name $telemetryServices -Type Manual -Stop
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection' -Name 'AllowTelemetry' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection' -Name 'DisableOneSettingsDownloads' -Value 1
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting' -Name 'Disabled' -Value 1
