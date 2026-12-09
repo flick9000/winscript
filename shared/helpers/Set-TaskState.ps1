@@ -9,12 +9,10 @@ function Set-TaskState {
         $tasks = @(
             if ($n.EndsWith('\')) {
                 Get-ScheduledTask -TaskPath "$n*" -ErrorAction SilentlyContinue
-            }
-            elseif ($n.StartsWith('\')) {
+            } elseif ($n.StartsWith('\')) {
                 $i = $n.LastIndexOf('\')
                 Get-ScheduledTask -TaskPath $n.Substring(0, $i + 1) -TaskName $n.Substring($i + 1) -ErrorAction SilentlyContinue
-            }
-            else {
+            } else {
                 Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue
             }
         )
@@ -30,8 +28,7 @@ function Set-TaskState {
                     'Disable' {
                         if ($t.State -eq 'Disabled') {
                             Write-Host "Task '$full' is already disabled."
-                        }
-                        else {
+                        } else {
                             Disable-ScheduledTask -InputObject $t -ErrorAction Stop | Out-Null
                             Write-Host "Disabled task: '$full'."
                         }
@@ -39,8 +36,7 @@ function Set-TaskState {
                     'Enable' {
                         if ($t.State -ne 'Disabled') {
                             Write-Host "Task '$full' is already enabled."
-                        }
-                        else {
+                        } else {
                             Enable-ScheduledTask -InputObject $t -ErrorAction Stop | Out-Null
                             Write-Host "Enabled task: '$full'."
                         }
@@ -50,8 +46,7 @@ function Set-TaskState {
                         Write-Host "Removed task: '$full'."
                     }
                 }
-            }
-            catch {
+            } catch {
                 Write-Host "Failed to $($Action.ToLower()) task '$full': $($_.Exception.Message)"
             }
         }

@@ -12,8 +12,7 @@ function Set-RegValue {
 
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Failed to set '$Path\$Name' to '$Value': $out" -ForegroundColor Red
-    }
-    else {
+    } else {
         Write-Host "Set '$Path\$Name' to '$Value'."
     }
 }

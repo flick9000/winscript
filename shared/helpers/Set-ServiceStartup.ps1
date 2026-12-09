@@ -17,8 +17,7 @@ function Set-ServiceStartup {
                 try {
                     Stop-Service -InputObject $s -Force -ErrorAction Stop
                     Write-Host "Stopped service '$($s.Name)'."
-                }
-                catch {
+                } catch {
                     Write-Host "Failed to stop service '$($s.Name)': $($_.Exception.Message)"
                 }
             }
@@ -26,13 +25,11 @@ function Set-ServiceStartup {
             try {
                 if ($s.StartType -eq $Type) {
                     Write-Host "Service '$($s.Name)' type is already $($Type.ToLower())."
-                }
-                else {
+                } else {
                     Set-Service -Name $s.Name -StartupType $Type -ErrorAction Stop
                     Write-Host "Set service '$($s.Name)' startup type to $($Type.ToLower())."
                 }
-            }
-            catch {
+            } catch {
                 Write-Host "Failed on service '$($s.Name)': $($_.Exception.Message)"
             }
         }
