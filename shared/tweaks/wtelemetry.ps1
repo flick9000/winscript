@@ -10,12 +10,7 @@ $telemetryTasks = @(
     "\Microsoft\Windows\Windows Error Reporting\QueueReporting",
     "\Microsoft\Windows\Maps\MapsUpdateTask"
 )
-foreach ($task in $telemetryTasks) {
-    $result = Disable-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
-    if ($result -and $result.State -eq 'Disabled') {
-        Write-Host "Disabled: $task."
-    }
-}
+Set-TaskState $telemetryTasks -Action Disable
 $telemetryServices = @("DiagTrack", "diagsvc", "WerSvc", "wercplsupport")
 Set-ServiceStartup -Name $telemetryServices -Type Manual -Stop
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection' -Name 'AllowTelemetry' -Value 0

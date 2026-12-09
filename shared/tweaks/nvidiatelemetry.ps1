@@ -10,10 +10,5 @@ $nvidiaTasks = @(
     "NvTmRep_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
     "NvTmRepOnLogon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}"
 )
-foreach ($task in $nvidiaTasks) {
-    $result = Disable-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
-    if ($result -and $result.State -eq 'Disabled') {
-        Write-Host "Disabled: $task."
-    }
-}
+Set-TaskState $nvidiaTasks -Action Disable
 Set-ServiceStartup -Name 'NvTelemetryContainer' -Type Disabled

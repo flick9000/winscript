@@ -6,9 +6,4 @@ $experienceTelemetry = @(
     "\Microsoft\Windows\Application Experience\PcaPatchDbTask",
     "\Microsoft\Windows\Application Experience\MareBackup"
 )
-foreach ($task in $experienceTelemetry) {
-    $result = Disable-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
-    if ($result -and $result.State -eq 'Disabled') {
-        Write-Host "Disabled: $task."
-    }
-}
+Set-TaskState $experienceTelemetry -Action Disable

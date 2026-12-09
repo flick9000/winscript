@@ -22,4 +22,4 @@ foreach ($path in $onedrivePaths) {
 }
 Remove-Item "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\OneDrive*.lnk" -Force
 Remove-Item "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\OneDrive*.lnk" -Force
-Get-ScheduledTask -TaskPath '\' -TaskName 'OneDrive*' -ErrorAction SilentlyContinue | Unregister-ScheduledTask -Confirm:$false -ErrorAction SilentlyContinue
+Set-TaskState "OneDrive*" -Action Remove

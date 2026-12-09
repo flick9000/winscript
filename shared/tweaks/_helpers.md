@@ -27,3 +27,20 @@ $aiPackages = @(
 )
 Remove-Packages -Packages $aiPackages
 ```
+
+- Argument -IncludeProvisioned runs also Remove-ProvisionedAppxPackage.
+
+## Toggle-TaskState
+
+```powershell
+Set-TaskState -Name $telemetryTasks     -Action Disable
+Set-TaskState -Name $defaultUpdateTasks -Action Enable
+Set-TaskState -Name $recallTasks        -Action Remove
+
+$recallTasks = @('\Microsoft\Windows\WindowsAI\', '\Microsoft\Windows\Recall\')
+Set-TaskState -Name $recallTasks -Action Remove
+```
+
+- Ends with \ is a folder, and it matches every task in it and its subfolders.
+- Starts with \ is a full path to a single task. Wildcards work in the last segment.
+- Bare name is searched in all folders.

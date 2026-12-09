@@ -25,9 +25,4 @@ $officeTasks = @(
     "\Microsoft\Office\Office 15 Subscription Heartbeat",
     "\Microsoft\Office\Office 16 Subscription Heartbeat"
 )
-foreach ($task in $officeTasks) {
-    $result = Disable-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
-    if ($result -and $result.State -eq 'Disabled') {
-        Write-Host "Disabled: $task."
-    }
-}
+Set-TaskState $officeTasks -Action Disable
