@@ -6,5 +6,5 @@ $tempFolders = @(
 )
 foreach ($folder in $tempFolders) {
     Remove-Item -Path $folder -Recurse -Force
-    Write-Host "Cleared: $folder."
+    Write-Host "Cleared: '$folder'."
 }

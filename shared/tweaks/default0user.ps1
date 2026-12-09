@@ -7,5 +7,5 @@ if (Get-LocalUser -Name 'defaultuser0' -ErrorAction SilentlyContinue) {
         Write-Host "Failed to delete defaultuser0: $($_.Exception.Message)" -ForegroundColor Red
     }
 } else {
-    Write-Host 'Account defaultuser0 does not exist, nothing to delete.'
+    Write-Host "Account 'defaultuser0' does not exist, nothing to delete."
 }

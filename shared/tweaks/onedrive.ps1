@@ -17,7 +17,7 @@ $onedrivePaths = @(
 foreach ($path in $onedrivePaths) {
     if (Test-Path -Path $path) {
         Remove-Item -Path $path -Recurse -Force
-        Write-Host "Removed: $path."
+        Write-Host "Removed: '$path'."
     }
 }
 Remove-Item "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\OneDrive*.lnk" -Force
