@@ -5,4 +5,4 @@ $aiPackages = @(
     'Microsoft.WindowsAiFoundation',
     'Microsoft.Windows.Recall'
 )
-Remove-Packages -Packages $aiPackages
+Remove-Packages -Packages $aiPackages -IncludeProvisioned
