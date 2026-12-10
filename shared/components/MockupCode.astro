@@ -13,7 +13,8 @@
         </div>
         <div class="restore-container">
             <pre><code class="language-powershell">Write-Host "-- Creating a restore point" -ForegroundColor Magenta</code></pre>
-            <pre><code class="language-powershell">Enable-ComputerRestore -Drive $env:SystemDrive ; Checkpoint-Computer -Description "RestorePoint1" -RestorePointType "MODIFY_SETTINGS"</code></pre>
+            <pre><code class="language-powershell">Enable-ComputerRestore -Drive $env:SystemDrive; Checkpoint-Computer -Description "WinScript" -RestorePointType "MODIFY_SETTINGS"</code></pre>
+            <pre><code class="language-powershell">Write-Host  "Created 'WinScript' restore point."</code></pre>
             <pre><code class="language-powershell" /> </pre>
         </div>
         <div class="chocolatey-container">
