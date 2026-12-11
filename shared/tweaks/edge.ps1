@@ -5,6 +5,7 @@ $Setup = Get-ChildItem "$Path\*\Installer\setup.exe" -ErrorAction SilentlyContin
 if (-not $Setup) {
     Write-Host 'Edge is not installed.'
 } else {
+    Stop-Process "msedge", "MicrosoftEdgeUpdate" -Force
     New-Item "$env:SystemRoot\SystemApps\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\MicrosoftEdge.exe" -Force | Out-Null
     $p = Start-Process $Setup.FullName -ArgumentList '--uninstall --system-level --force-uninstall --delete-profile' -Wait -PassThru
 
