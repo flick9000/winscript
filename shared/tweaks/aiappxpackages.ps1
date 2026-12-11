@@ -9,6 +9,6 @@ $aiPackages = @(
     'Microsoft.Office.ActionsServer',
     'WindowsWorkload.*',
     'Microsoft.Edge.GameAssist',
-    'Microsoft.MicrosoftOfficeHub'
+    '*MicrosoftOfficeHub*'
 )
 Remove-Packages -Packages $aiPackages -IncludeProvisioned
