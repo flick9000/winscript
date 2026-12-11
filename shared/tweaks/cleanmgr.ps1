@@ -1,3 +1,4 @@
+Write-Host '-- Running Disk Cleanup' -ForegroundColor Magenta
 $number = '1337'
 $categories = 'Temporary Files', 'Recycle Bin', 'Update Cleanup', 'Thumbnail Cache', 'Windows Error Reporting Files', 'Delivery Optimization Files', 'D3D Shader Cache', 'Temporary Setup Files'
 $path = 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches'

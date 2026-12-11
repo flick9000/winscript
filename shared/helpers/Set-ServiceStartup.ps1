@@ -23,12 +23,10 @@ function Set-ServiceStartup {
             }
 
             try {
-                if ($s.StartType -eq $Type) {
-                    Write-Host "Service '$($s.Name)' type is already $($Type.ToLower())."
-                } else {
+                if ($s.StartType -ne $Type) {
                     Set-Service -Name $s.Name -StartupType $Type -ErrorAction Stop
                     Write-Host "Set service '$($s.Name)' startup type to $($Type.ToLower())."
-                }
+                } 
             } catch {
                 Set-RegValue -Path "HKLM\SYSTEM\CurrentControlSet\Services\$($s.Name)" -Name 'Start' -Value 4
             }

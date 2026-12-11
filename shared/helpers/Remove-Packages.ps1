@@ -18,7 +18,6 @@ function Remove-Packages {
         }
 
         if (-not $appxPackages -and -not $provisionedPackages) {
-            Write-Host "Package not found: '$package'."
             continue
         }
 
