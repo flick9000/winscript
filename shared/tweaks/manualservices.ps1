@@ -1,5 +1,54 @@
 Write-Host '-- Setting Non-Essential Services to Manual' -ForegroundColor Magenta
-$manualServices = @("ALG", "AppMgmt", "AppReadiness", "Appinfo", "AxInstSV", "BDESVC", "BTAGService", "BcastDVRUserService", "BluetoothUserService", "Browser", "CDPSvc", "COMSysApp", "CaptureService", "CertPropSvc", "ConsentUxUserSvc", "CscService", "DevQueryBroker", "DeviceAssociationService", "DeviceInstall", "DevicePickerUserSvc", "DevicesFlowUserSvc", "DisplayEnhancementService", "DmEnrollmentSvc", "DsSvc", "DsmSvc", "EFS", "EapHost", "EntAppSvc", "FDResPub", "FrameServer", "FrameServerMonitor", "GraphicsPerfSvc", "HvHost", "IEEtwCollectorService", "InstallService", "InventorySvc", "IpxlatCfgSvc", "KtmRm", "LicenseManager", "LxpSvc", "MSDTC", "MSiSCSI", "McpManagementService", "MicrosoftEdgeElevationService", "MsKeyboardFilter", "NPSMSvc", "NaturalAuthentication", "NcaSvc", "NcbService", "NcdAutoSetup", "NetSetupSvc", "Netman", "NgcCtnrSvc", "NgcSvc", "NlaSvc", "PNRPAutoReg", "PcaSvc", "PeerDistSvc", "PenService", "PerfHost", "PhoneSvc", "PimIndexMaintenanceSvc", "PlugPlay", "PolicyAgent", "PrintNotify", "PushToInstall", "QWAVE", "RasAuto", "RasMan", "RetailDemo", "RmSvc", "RpcLocator", "SCPolicySvc", "SCardSvr", "SDRSVC", "SEMgrSvc", "SNMPTrap", "SSDPSRV", "ScDeviceEnum", "SensorDataService", "SensorService", "SensrSvc", "SessionEnv", "SharedAccess", "SmsRouter", "SstpSvc", "StiSvc", "StorSvc", "TapiSrv", "TextInputManagementService", "TieringEngineService", "TokenBroker", "TroubleshootingSvc", "TrustedInstaller", "UdkUserSvc", "UmRdpService", "UserDataSvc", "UsoSvc", "VSS", "VacSvc", "WEPHOSTSVC", "WFDSConMgrSvc", "WMPNetworkSvc", "WManSvc", "WPDBusEnum", "WalletService", "WarpJITSvc", "WbioSrvc", "WdNisSvc", "WdiServiceHost", "WdiSystemHost", "WebClient", "Wecsvc", "WerSvc", "WiaRpc", "WinRM", "WpcMonSvc", "WpnService", "WwanSvc", "autotimesvc", "bthserv", "camsvc", "cbdhsvc", "cloudidsvc", "dcsvc", "defragsvc", "diagsvc", "dmwappushservice", "dot3svc", "edgeupdate", "edgeupdatem", "embeddedmode", "fdPHost", "fhsvc", "hidserv", "icssvc", "lfsvc", "lltdsvc", "lmhosts", "msiserver", "netprofm", "p2pimsvc", "p2psvc", "perceptionsimulation", "pla", "seclogon", "smphost", "svsvc", "swprv", "upnphost", "vds", "vmicguestinterface", "vmicheartbeat", "vmickvpexchange", "vmicrdv", "vmicshutdown", "vmictimesync", "vmicvmsession", "vmicvss", "vmvss", "wbengine", "wcncsvc", "webthreatdefsvc", "wercplsupport", "wisvc", "wlidsvc", "wlpasvc", "wmiApSrv", "workfolderssvc", "wuauserv", "wudfsvc")
-$disabledServices = @("AppVClient", "AssignedAccessManagerSvc", "DiagTrack", "DialogBlockingService", "NetTcpPortSharing", "RemoteAccess", "RemoteRegistry", "shpamsvc")
+$manualServices = @(
+    "CDPSvc",
+    "InventorySvc",
+    "MicrosoftEdgeElevationService",
+    "MsKeyboardFilter",
+    "PcaSvc",
+    "StorSvc",
+    "TextInputManagementService",
+    "UsoSvc",
+    "WpnService",
+    "camsvc",
+    "cbdhsvc",
+    "edgeupdate",
+    "vmvss",
+    "BITS",
+    "BthAvctpSvc",
+    "DoSvc",
+    "DusmSvc",
+    "icssvc",
+    "lfsvc",
+    "MapsBroker",
+    "PhoneSvc",
+    "SharedAccess",
+    "TrkWks",
+    "WdiServiceHost",
+    "WdiSystemHost",
+    "WerSvc",
+    "wisvc"
+)
+$disabledServices = @(
+    "AppVClient",
+    "AssignedAccessManagerSvc",
+    "DiagTrack",
+    "dmwappushservice",
+    "RetailDemo",
+    "RemoteRegistry",
+    "SEMgrSvc",
+    "WMPNetworkSvc",
+    "WpcMonSvc",
+    "WalletService",
+    "SmsRouter",
+    "NaturalAuthentication",
+    "HvHost",
+    "vmicguestinterface",
+    "vmicheartbeat",
+    "vmickvpexchange",
+    "vmicrdv",
+    "vmicshutdown",
+    "vmictimesync",
+    "vmicvmsession"
+)
 Set-ServiceStartup -Name $manualServices -Type Manual
 Set-ServiceStartup -Name $disabledServices -Type Disabled
