@@ -18,7 +18,6 @@ Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'EdgeAssetDeliv
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CryptoWalletEnabled' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'HubsSidebarEnabled' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotPageAction' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotCDPPageContext' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotPageContext' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'Microsoft365CopilotChatIconEnabled' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'EdgeEntraCopilotPageContext' -Value 0
@@ -30,3 +29,12 @@ Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'TabServicesEna
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'DefaultBrowserSettingEnabled' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ShowAcrobatSubscriptionButton' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'DefaultBrowserSettingsCampaignEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'M365LinksAutoOpenCopilotEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotNewTabPageEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotAddressBarSuggestionsEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'BuiltInAIAPIsEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'AIGenThemesEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ShareBrowsingHistoryWithCopilotSearchAllowed' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotCoworkToolActionsEnabled' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'RemixAvailability' -Value 0
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'BlueprintGWAAvailability' -Value 0
