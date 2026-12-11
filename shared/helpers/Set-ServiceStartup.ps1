@@ -30,7 +30,7 @@ function Set-ServiceStartup {
                     Write-Host "Set service '$($s.Name)' startup type to $($Type.ToLower())."
                 }
             } catch {
-                Write-Host "Failed on service '$($s.Name)': $($_.Exception.Message)"
+                Set-RegValue -Path "HKLM\SYSTEM\CurrentControlSet\Services\$($s.Name)" -Name 'Start' -Value 4
             }
         }
     }
