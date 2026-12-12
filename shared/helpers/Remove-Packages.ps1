@@ -11,31 +11,24 @@ function Remove-Packages {
     }
 
     foreach ($package in $Packages) {
-        $appxPackages = @(Get-AppxPackage $package -AllUsers -ErrorAction SilentlyContinue)
-        $provisionedPackages = @()
         if ($IncludeProvisioned) {
             $provisionedPackages = @($provisioned | Where-Object DisplayName -like $package)
+            foreach ($prov in $provisionedPackages) {
+                try {
+                    $prov | Remove-AppxProvisionedPackage -Online -ErrorAction Stop | Out-Null
+                    Write-Host "Removed AppxProvisionedPackage: '$($prov.DisplayName)'."
+                } catch {
+                    Write-Host "Failed to remove AppxProvisionedPackage '$($prov.DisplayName)': $($_.Exception.Message)."
+                }
+            }
         }
-
-        if (-not $appxPackages -and -not $provisionedPackages) {
-            continue
-        }
-
+        $appxPackages = @(Get-AppxPackage -Name $package -AllUsers -ErrorAction SilentlyContinue)
         foreach ($appx in $appxPackages) {
             try {
                 $appx | Remove-AppxPackage -AllUsers -ErrorAction Stop
                 Write-Host "Removed AppxPackage: '$($appx.Name)'."
             } catch {
                 Write-Host "Failed to remove AppxPackage '$($appx.Name)': $($_.Exception.Message)."
-            }
-        }
-
-        foreach ($prov in $provisionedPackages) {
-            try {
-                $prov | Remove-AppxProvisionedPackage -Online -ErrorAction Stop | Out-Null
-                Write-Host "Removed AppxProvisionedPackage: '$($prov.DisplayName)'."
-            } catch {
-                Write-Host "Failed to remove AppxProvisionedPackage '$($prov.DisplayName)': $($_.Exception.Message)."
             }
         }
     }

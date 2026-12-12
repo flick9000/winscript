@@ -1,5 +1,5 @@
 Write-Host '-- Removing Copilot' -ForegroundColor Magenta
-Remove-Packages -Packages "*Microsoft.CoPilot*" -IncludeProvisioned
+Remove-Packages -Packages @("*Microsoft.CoPilot*", "*MicrosoftOfficeHub*") -IncludeProvisioned
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot' -Name 'TurnOffWindowsCopilot' -Value 1
 Set-RegValue -Path 'HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot' -Name 'TurnOffWindowsCopilot' -Value 1
 Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings' -Name 'AutoOpenCopilotLargeScreens' -Value 0
