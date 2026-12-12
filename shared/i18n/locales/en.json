@@ -44,8 +44,6 @@
     "debloat.apps.thirdparty.desc": "Removes 3rd-party apps like Shazam, Spotify.",
     "debloat.apps.msapps": "Remove Microsoft Apps",
     "debloat.apps.msapps.desc": "Removes pre-installed apps like Solitaire, People.",
-    "debloat.apps.extensions": "Remove Codecs",
-    "debloat.apps.extensions.desc": "Removes pre-installed codecs like HEVC, VP9.",
     "debloat.apps.xbox": "Remove Xbox",
     "debloat.apps.xbox.desc": "Removes pre-installed Xbox apps and components.",
     "debloat.features.title": "Windows Features",
