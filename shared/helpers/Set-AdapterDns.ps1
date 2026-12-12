@@ -17,12 +17,12 @@ function Set-AdapterDns {
     foreach ($adapter in $adapters) {
         $current = @((Get-DnsClientServerAddress -InterfaceAlias $adapter.Name -AddressFamily IPv4).ServerAddresses)
         if (($current -join ',') -eq ($dns -join ',')) {
-            Write-Host "$($adapter.Name): '$Name' DNS is already set."
+            Write-Host "$($adapter.Name): $Name DNS is already set."
             continue
         }
         try {
             Set-DnsClientServerAddress -InterfaceAlias $adapter.Name -ServerAddresses $dns -ErrorAction Stop
-            Write-Host "$($adapter.Name): DNS set to '$Name'."
+            Write-Host "$($adapter.Name): DNS set to $Name."
         } catch {
             Write-Host "$($adapter.Name): failed to set DNS: $($_.Exception.Message)"
         }
