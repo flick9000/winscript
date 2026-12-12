@@ -13,22 +13,7 @@ $aiPaths = @(
     "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\*.*.*.*\copilot_provider_msix",
     "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\*.*.*.*\copilot_provider_msix",
     "${env:ProgramFiles(x86)}\Microsoft\EdgeCore\*.*.*.*\copilot_provider_msix"
-)
 
-foreach ($path in $aiPaths) {
-    if (Test-Path $path) {
-        try {
-            takeown /f $path | Out-Null
-            icacls $path /grant *S-1-5-32-544:F | Out-Null
-            Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
-            Write-Host "Removed: '$path'."
-        } catch {
-            Write-Host "Could not remove: '$path'."
-        }
-    }
-}
-
-$aiDlls = @(
     "$env:SystemRoot\System32\Windows.AI.MachineLearning.dll",
     "$env:SystemRoot\SysWOW64\Windows.AI.MachineLearning.dll",
     "$env:SystemRoot\System32\Windows.AI.MachineLearning.Preview.dll",
@@ -45,14 +30,13 @@ $aiDlls = @(
     "${env:ProgramFiles(x86)}\*\*\Installer\copilot_setup.exe"
 )
 
-foreach ($path in $aiDlls) {
+foreach ($path in $aiPaths) {
     if (Test-Path $path) {
         try {
             takeown /f $path | Out-Null
             icacls $path /grant *S-1-5-32-544:F | Out-Null
-            Remove-Item -Path $path -Force -ErrorAction Stop
+            Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
             Write-Host "Removed: '$path'."
-
         } catch {
             Write-Host "Could not remove: '$path'."
         }

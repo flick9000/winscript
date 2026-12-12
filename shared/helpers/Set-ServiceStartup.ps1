@@ -5,6 +5,7 @@ function Set-ServiceStartup {
         [switch]$Stop
     )
 
+    $start = @{ Automatic = 2; Manual = 3; Disabled = 4 }[$Type]
     foreach ($n in $Name) {
         $services = @(Get-Service -Name $n -ErrorAction SilentlyContinue)
         if (-not $services) {
@@ -28,7 +29,7 @@ function Set-ServiceStartup {
                     Write-Host "Set service '$($s.Name)' startup type to $($Type.ToLower())."
                 } 
             } catch {
-                Set-RegValue -Path "HKLM\SYSTEM\CurrentControlSet\Services\$($s.Name)" -Name 'Start' -Value 4
+                Set-RegValue -Path "HKLM\SYSTEM\CurrentControlSet\Services\$($s.Name)" -Name 'Start' -Value $start
             }
         }
     }
