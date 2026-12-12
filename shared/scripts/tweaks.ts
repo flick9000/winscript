@@ -148,7 +148,7 @@ const presets: Record<string, string[]> = {
         "notepadrewrite",
         "clicktodo",
         "paintai",
-        "aiappxpackages",
+        "aicore",
         "aifiles",
         "taskbarwidgets",
         "accinfoaccess",

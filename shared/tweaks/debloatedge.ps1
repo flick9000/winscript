@@ -1,40 +1,48 @@
 Write-Host '-- Debloating Edge' -ForegroundColor Magenta
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'PersonalizationReportingEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ShowRecommendationsEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'HideFirstRunExperience' -Value 1
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'UserFeedbackAllowed' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ConfigureDoNotTrack' -Value 1
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'AlternateErrorPagesEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'EdgeShoppingAssistantEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'MicrosoftEdgeInsiderPromotionEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'RelatedMatchesCloudServiceEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ShowMicrosoftRewards' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'MetricsReportingEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'StartupBoostEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'NewTabPageHideDefaultTopSites' -Value 1
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'SpotlightExperiencesAndRecommendationsEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'DiagnosticData' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'EdgeAssetDeliveryServiceEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CryptoWalletEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'HubsSidebarEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotPageAction' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotPageContext' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'Microsoft365CopilotChatIconEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'EdgeEntraCopilotPageContext' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'EdgeHistoryAISearchEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ComposeInlineEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'NewTabPageBingChatEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'NewTabPageContentEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'TabServicesEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'DefaultBrowserSettingEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ShowAcrobatSubscriptionButton' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'DefaultBrowserSettingsCampaignEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'M365LinksAutoOpenCopilotEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotNewTabPageEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotAddressBarSuggestionsEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'BuiltInAIAPIsEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'AIGenThemesEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'ShareBrowsingHistoryWithCopilotSearchAllowed' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'CopilotCoworkToolActionsEnabled' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'RemixAvailability' -Value 0
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Edge' -Name 'BlueprintGWAAvailability' -Value 0
+$edgePath = 'HKLM\SOFTWARE\Policies\Microsoft\Edge'
+$edgePolicies = @(
+    "PersonalizationReportingEnabled",
+    "ShowRecommendationsEnabled",
+    "UserFeedbackAllowed",
+    "AlternateErrorPagesEnabled",
+    "EdgeShoppingAssistantEnabled",
+    "MicrosoftEdgeInsiderPromotionEnabled",
+    "RelatedMatchesCloudServiceEnabled",
+    "ShowMicrosoftRewards",
+    "MetricsReportingEnabled",
+    "StartupBoostEnabled",
+    "SpotlightExperiencesAndRecommendationsEnabled",
+    "DiagnosticData",
+    "EdgeAssetDeliveryServiceEnabled",
+    "CryptoWalletEnabled",
+    "EdgeHistoryAISearchEnabled",
+    "NewTabPageContentEnabled",
+    "DefaultBrowserSettingEnabled",
+    "ShowAcrobatSubscriptionButton",
+    "DefaultBrowserSettingsCampaignEnabled",
+    "BuiltInAIAPIsEnabled",
+    "AIGenThemesEnabled",
+    "RemixAvailability",
+    "BlueprintGWAAvailability",
+    "HubsSidebarEnabled",
+    "CopilotPageAction",
+    "CopilotPageContext",
+    "Microsoft365CopilotChatIconEnabled",
+    "EdgeEntraCopilotPageContext",
+    "ComposeInlineEnabled",
+    "NewTabPageBingChatEnabled",
+    "TabServicesEnabled",
+    "M365LinksAutoOpenCopilotEnabled",
+    "CopilotNewTabPageEnabled",
+    "CopilotAddressBarSuggestionsEnabled",
+    "ShareBrowsingHistoryWithCopilotSearchAllowed",
+    "CopilotCoworkToolActionsEnabled"
+)
+
+foreach ($policy in $edgePolicies) {
+    Set-RegValue -Path $edgePath -Name $policy -Value 0
+}
+
+Set-RegValue -Path $edgePath -Name 'HideFirstRunExperience' -Value 1
+Set-RegValue -Path $edgePath -Name 'ConfigureDoNotTrack' -Value 1
+Set-RegValue -Path $edgePath -Name 'NewTabPageHideDefaultTopSites' -Value 1
