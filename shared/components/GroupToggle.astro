@@ -59,20 +59,36 @@ const { title, description, icon, id, scripts, offText, onText } = Astro.props;
         const groupCheckbox = document.querySelectorAll<HTMLInputElement>("input[id^=group-]");
 
         groupCheckbox.forEach((group) => {
+            const groupContainer = group.closest("details");
+            if (!groupContainer) return;
+
+            const groupItems =
+                groupContainer.querySelectorAll<HTMLInputElement>("input:not([id^=group-])");
+
+            let isUpdating = false;
+
             group.addEventListener("change", () => {
-                const groupContainer = group.closest("details");
-                if (!groupContainer) return;
-
-                const groupItems =
-                    groupContainer.querySelectorAll<HTMLInputElement>("input:not([id^=group-])");
-
+                isUpdating = true;
                 groupItems.forEach((item) => {
                     if (item.checked !== group.checked) {
                         item.checked = group.checked;
                         item.dispatchEvent(new Event("change"));
                     }
                 });
+                isUpdating = false;
             });
+
+            const syncGroup = () => {
+                if (groupItems.length === 0 || isUpdating) return;
+                const checkedCount = [...groupItems].filter((item) => item.checked).length;
+                if (checkedCount === groupItems.length) {
+                    group.checked = true;
+                } else {
+                    group.checked = false;
+                }
+            };
+
+            groupItems.forEach((item) => item.addEventListener("change", syncGroup));
         });
     });
 </script>
