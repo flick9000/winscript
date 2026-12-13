@@ -170,7 +170,6 @@ const strictPreset = [
     "default0user",
     "handwriting",
     "windowsdrm",
-    "cloudbasedspeech",
     "adobetelemetry",
     "vscodetelemetry",
     "mediatelemetry",

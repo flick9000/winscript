@@ -38,7 +38,7 @@ Set-RegValue -Path 'HKCU\Software\Microsoft\Personalization\Settings' -Name 'Acc
 Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'ShowSyncProviderNotifications' -Value 0
 Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo' -Name 'Enabled' -Value 0
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo' -Name 'DisabledByGroupPolicy' -Value 1
-
+Set-RegValue -Path 'HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy' -Name 'HasAccepted' -Value 0
 
 $contentDeliveryManager = @(
     'ContentDeliveryAllowed',
