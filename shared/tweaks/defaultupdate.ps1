@@ -14,7 +14,6 @@ foreach ($service in $defaultUpdateServices) {
 
 $defaultUpdateTasks = @(
     '\Microsoft\Windows\InstallService\',
-    '\Microsoft\Windows\UpdateOrchestrator\',
     '\Microsoft\Windows\UpdateAssistant\',
     '\Microsoft\Windows\WaaSMedic\',
     '\Microsoft\Windows\WindowsUpdate\',

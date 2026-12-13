@@ -14,7 +14,6 @@ Remove-Item -Path "$Env:SystemRoot\SoftwareDistribution\Download\*" -Recurse -Fo
 
 $disableUpdateTasks = @(
     '\Microsoft\Windows\InstallService\',
-    '\Microsoft\Windows\UpdateOrchestrator\',
     '\Microsoft\Windows\UpdateAssistant\',
     '\Microsoft\Windows\WaaSMedic\',
     '\Microsoft\Windows\WindowsUpdate\',
