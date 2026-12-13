@@ -52,8 +52,6 @@ const { title, desc, icon, id, apps, offText, onText } = Astro.props;
 </details>
 
 <script>
-    import { check } from "astro:schema";
-
     document.addEventListener("DOMContentLoaded", () => {
         const groupCheckbox = document.querySelectorAll<HTMLInputElement>("input[id^=debloat-]");
         const debloatApps = document.querySelectorAll<HTMLInputElement>("[js-target=debloat]");
