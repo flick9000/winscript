@@ -1,0 +1,14 @@
+{
+    "name": "winscript",
+    "private": true,
+    "version": "2.30.0",
+    "type": "module",
+    "devDependencies": {
+        "prettier": "^3.5.3",
+        "prettier-plugin-astro": "^0.14.1",
+        "vite": "^8.2.1"
+    },
+    "dependencies": {
+        "astro": "^7.2.3"
+    }
+}

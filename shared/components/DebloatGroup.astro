@@ -57,17 +57,34 @@ const { title, desc, icon, id, apps, offText, onText } = Astro.props;
         const debloatApps = document.querySelectorAll<HTMLInputElement>("[js-target=debloat]");
 
         groupCheckbox.forEach((group) => {
-            group.addEventListener("change", () => {
-                const groupContainer = group.closest("details");
-                if (!groupContainer) return;
+            const groupContainer = group.closest("details");
+            if (!groupContainer) return;
 
-                const groupItems =
-                    groupContainer.querySelectorAll<HTMLInputElement>("[js-target=debloat]");
+            const groupItems =
+                groupContainer.querySelectorAll<HTMLInputElement>("[js-target=debloat]");
+
+            let isUpdating = false;
+
+            group.addEventListener("change", () => {
+                isUpdating = true;
                 groupItems.forEach((item) => {
                     item.checked = group.checked;
                     item.dispatchEvent(new Event("change"));
                 });
+                isUpdating = false;
             });
+
+            const syncGroup = () => {
+                if (groupItems.length === 0 || isUpdating) return;
+                const checkedCount = [...groupItems].filter((item) => item.checked).length;
+                if (groupItems.length === checkedCount) {
+                    group.checked = true;
+                } else {
+                    group.checked = false;
+                }
+            };
+
+            groupItems.forEach((item) => item.addEventListener("change", syncGroup));
         });
 
         function updateDebloatScript() {
@@ -82,7 +99,7 @@ const { title, desc, icon, id, apps, offText, onText } = Astro.props;
 
             const command =
                 allSelectedAppIds.length > 0
-                    ? `@(${allSelectedAppIds}) | ForEach-Object { $pkg = Get-AppxPackage $_; if ($pkg) { $pkg | Remove-AppxPackage; Write-Host "Removed: $_" } }`
+                    ? `$debloatIds = @(${allSelectedAppIds}); Remove-Packages -Packages $debloatIds`
                     : "";
 
             debloatScript.textContent = command;

@@ -1,0 +1,23 @@
+Write-Host '-- Disabling Windows Update' -ForegroundColor Magenta
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name 'NoAutoUpdate' -Value 1
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name 'AUOptions' -Value 1
+Set-RegValue -Path 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config' -Name '' -Value '' -Type REG_SZ
+Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization' -Name 'DODownloadMode' -Value 0
+
+$updateServices = @("BITS", "wuauserv", "UsoSvc", "WaaSMedicSvc")
+foreach ($service in $updateServices) {
+    Stop-Service -Name $service -Force
+    Set-RegValue -Path "HKLM\SYSTEM\CurrentControlSet\Services\$service" -Name 'Start' -Value 4
+}
+
+Remove-Item -Path "$Env:SystemRoot\SoftwareDistribution\Download\*" -Recurse -Force
+
+$disableUpdateTasks = @(
+    '\Microsoft\Windows\InstallService\',
+    '\Microsoft\Windows\UpdateAssistant\',
+    '\Microsoft\Windows\WaaSMedic\',
+    '\Microsoft\Windows\WindowsUpdate\',
+    '\Microsoft\WindowsUpdate\'
+)
+
+Set-TaskState $disableUpdateTasks -Action Disable

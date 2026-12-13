@@ -287,11 +287,6 @@ const languages = [
                         id="windowsfeatures"
                         scripts={[
                             {
-                                title: t["debloat.features.consumer"],
-                                inputId: "consumerfeatures",
-                                description: t["debloat.features.consumer.desc"],
-                            },
-                            {
                                 title: t["debloat.features.hyperv"],
                                 inputId: "hyperv",
                                 description: t["debloat.features.hyperv.desc"],
@@ -321,8 +316,8 @@ const languages = [
                         id="windowsai"
                         scripts={[
                             {
-                                title: t["debloat.ai.aiappxpackages"],
-                                inputId: "aiappxpackages",
+                                title: t["debloat.ai.aicore"],
+                                inputId: "aicore",
                             },
                             {
                                 title: t["debloat.ai.copilot"],
@@ -425,7 +420,7 @@ const languages = [
                             },
                             {
                                 title: "Microsoft 365 (Office Hub)",
-                                appId: "*Microsoft.MicrosoftOfficeHub*",
+                                appId: "*MicrosoftOfficeHub*",
                             },
                             {
                                 title: "Microsoft Family Safety",
@@ -671,41 +666,6 @@ const languages = [
                         onText={t["common.on"]}
                     />
 
-                    <DebloatGroup
-                        title={t["debloat.apps.extensions"]}
-                        desc={t["debloat.apps.extensions.desc"]}
-                        icon="/icons/debloat/extension.svg"
-                        id="extensions"
-                        apps={[
-                            {
-                                title: "HEIF Image Extension",
-                                appId: "*Microsoft.HEIFImageExtension*",
-                            },
-                            {
-                                title: "HEVC Video Extension",
-                                appId: "*Microsoft.HEVCVideoExtension*",
-                            },
-                            {
-                                title: "VP9 Video Extensions",
-                                appId: "*Microsoft.VP9VideoExtensions*",
-                            },
-                            {
-                                title: "Raw Image Extension",
-                                appId: "*Microsoft.RawImageExtension*",
-                            },
-                            {
-                                title: "WebP Image Extension",
-                                appId: "*Microsoft.WebpImageExtension*",
-                            },
-                            {
-                                title: "Web Media Extensions",
-                                appId: "*Microsoft.WebMediaExtensions*",
-                            },
-                        ]}
-                        offText={t["common.off"]}
-                        onText={t["common.on"]}
-                    />
-
                     <ScriptToggle
                         title={t["debloat.apps.xbox"]}
                         description={t["debloat.apps.xbox.desc"]}
@@ -800,7 +760,7 @@ const languages = [
                             },
                             {
                                 title: t["privacy.appaccess.camera"],
-                                inputId: "cameraccess",
+                                inputId: "cameraaccess",
                             },
                             {
                                 title: t["privacy.appaccess.microphone"],
@@ -1002,10 +962,6 @@ const languages = [
                                 inputId: "officetelemetry",
                             },
                             {
-                                title: t["telemetry.appexperience"],
-                                inputId: "appexperience",
-                            },
-                            {
                                 title: t["telemetry.feedback"],
                                 inputId: "wfeedback",
                             },
@@ -1017,11 +973,6 @@ const languages = [
                                 title: t["telemetry.windowsdrm"],
                                 inputId: "windowsdrm",
                             },
-                            {
-                                title: t["telemetry.cloudspeech"],
-                                inputId: "cloudbasedspeech",
-                            },
-                            { title: t["telemetry.ads"], inputId: "targetads" },
                         ]}
                         offText={t["common.off"]}
                         onText={t["common.on"]}
@@ -1166,14 +1117,6 @@ const languages = [
                         title={t["gaming.gamebar.title"]}
                         inputId="gamebar"
                         icon="/icons/gaming/gamebar.png"
-                        offText={t["common.off"]}
-                        onText={t["common.on"]}
-                    />
-
-                    <ScriptToggle
-                        title={t["gaming.captures.title"]}
-                        inputId="screenrecording"
-                        icon="/icons/privacy/record.png"
                         offText={t["common.off"]}
                         onText={t["common.on"]}
                     />
@@ -2131,7 +2074,7 @@ const languages = [
 
                     <AppGroup
                         title={t["install.communication"]}
-                        icon="/icons/install/comunication.png"
+                        icon="/icons/install/communication.png"
                         apps={[
                             { title: "Beeper", inputId: "Beeper" },
                             { title: "BetterBird", inputId: "BetterBird" },

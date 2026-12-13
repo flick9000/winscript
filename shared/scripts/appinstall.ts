@@ -904,9 +904,9 @@ const addButton = document.getElementById("addApp");
 addButton?.addEventListener("click", () => {
     const manualInput = document.getElementById("manualInput") as HTMLInputElement;
     const manualList = document.getElementById("manualList");
-    const inputValue = manualInput.value.trim();
-
     if (!manualInput || !manualList) return;
+
+    const inputValue = manualInput.value.trim();
 
     if (!isValidManualId(inputValue)) {
         manualList.innerHTML = "Please enter a valid package ID.";
