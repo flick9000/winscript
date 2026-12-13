@@ -38,8 +38,12 @@ jobs:
                   cache: npm
                   cache-dependency-path: desktop/package-lock.json
 
-            - name: Install frontend dependencies
+            - name: Install /desktop dependencies
               working-directory: ./desktop
+              run: npm ci
+
+            - name: Install /shared dependencies
+              working-directory: ./shared
               run: npm ci
 
             - name: Build Tauri portable
