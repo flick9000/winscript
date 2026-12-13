@@ -20,6 +20,7 @@
     "tools.shortcuts.virtualMemory": "Virtueller Arbeitsspeicher (Auslagerungsdatei)",
     "tools.shortcuts.visualEffects": "Visuelle Effekte (Leistungsoptionen)",
     "tools.shortcuts.msConfig": "MSConfig (Systemkonfiguration)",
+    "tools.shortcuts.batteryReport": "Batteriebericht",
     "tools.cleanup.title": "Bereinigung",
     "tools.cleanup.desc": "Speicherplatz freigeben, indem temporäre Dateien entfernt werden.",
     "tools.cleanup.cleanmgr": "Datenträgerbereinigung ausführen",
