@@ -50,5 +50,6 @@ $disabledServices = @(
     "vmictimesync",
     "vmicvmsession"
 )
+
 Set-ServiceStartup -Name $manualServices -Type Manual
 Set-ServiceStartup -Name $disabledServices -Type Disabled

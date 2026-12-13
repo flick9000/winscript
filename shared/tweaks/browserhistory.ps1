@@ -9,13 +9,13 @@ $browserPaths = @(
     "$env:AppData\Mozilla\Firefox\Profiles\*.default*\places.sqlite*",
     "$env:AppData\Mozilla\Firefox\Profiles\*.default*\cache2\entries\*"
 )
+
 foreach ($path in $browserPaths) {
-    if (Test-Path $path) {
-        try {
-            Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
-            Write-Host "Cleared: $path."
-        } catch {
-            Write-Host "Could not clear: $path."
-        }
+    if (-not (Test-Path $path)) { continue }
+    try {
+        Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
+        Write-Host "Cleared: $path."
+    } catch {
+        Write-Host "Could not clear: $path."
     }
 }

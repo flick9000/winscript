@@ -1,5 +1,6 @@
 Write-Host '-- Disabling Hibernation' -ForegroundColor Magenta
 $enabled = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Power' -Name HibernateEnabled -ErrorAction SilentlyContinue).HibernateEnabled
+
 if ($enabled -eq 1) {
     powercfg /h off
     if ($LASTEXITCODE -eq 0) {

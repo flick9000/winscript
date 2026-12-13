@@ -5,10 +5,13 @@ Remove-Item -Path "HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" -Recurse 
 Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" -Recurse -Force
 Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching" -Recurse -Force
 Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" -Recurse -Force
+
 $defaultUpdateServices = @("bits", "wuauserv", "usosvc", "WaaSMedicSvc")
+
 foreach ($service in $defaultUpdateServices) {
     Set-RegValue -Path "HKLM\SYSTEM\CurrentControlSet\Services\$service" -Name 'Start' -Value 3
 }
+
 $defaultUpdateTasks = @(
     '\Microsoft\Windows\InstallService\',
     '\Microsoft\Windows\UpdateOrchestrator\',
@@ -17,4 +20,5 @@ $defaultUpdateTasks = @(
     '\Microsoft\Windows\WindowsUpdate\',
     '\Microsoft\WindowsUpdate\'
 )
+
 Set-TaskState $defaultUpdateTasks -Action Enable

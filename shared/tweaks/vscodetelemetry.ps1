@@ -8,7 +8,8 @@ Set-RegValue -Path 'HKCU\Software\Microsoft\VisualStudio\Telemetry' -Name 'TurnO
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback' -Name 'DisableFeedbackDialog' -Value 1
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback' -Name 'DisableEmailInput' -Value 1
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback' -Name 'DisableScreenshotCapture' -Value 1
-Remove-ItemProperty -Path "HKLM:\Software\Microsoft\VisualStudio\DiagnosticsHub" -Name "LogLevel" -Force
 Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\VisualStudio\IntelliCode' -Name 'DisableRemoteAnalysis' -Value 1
 Set-RegValue -Path 'HKCU\Software\Microsoft\VSCommon\16.0\IntelliCode' -Name 'DisableRemoteAnalysis' -Value 1
 Set-RegValue -Path 'HKCU\Software\Microsoft\VSCommon\17.0\IntelliCode' -Name 'DisableRemoteAnalysis' -Value 1
+
+Remove-ItemProperty -Path "HKLM:\Software\Microsoft\VisualStudio\DiagnosticsHub" -Name "LogLevel" -Force

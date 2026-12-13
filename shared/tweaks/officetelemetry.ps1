@@ -17,6 +17,7 @@ Set-RegValue -Path 'HKCU\Software\Microsoft\Office\15.0\Common' -Name 'QMEnable'
 Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Common' -Name 'QMEnable' -Value 0
 Set-RegValue -Path 'HKCU\Software\Microsoft\Office\15.0\Common\Feedback' -Name 'Enabled' -Value 0
 Set-RegValue -Path 'HKCU\Software\Microsoft\Office\16.0\Common\Feedback' -Name 'Enabled' -Value 0
+
 $officeTasks = @(
     "\Microsoft\Office\OfficeTelemetryAgentFallBack",
     "\Microsoft\Office\OfficeTelemetryAgentLogOn",

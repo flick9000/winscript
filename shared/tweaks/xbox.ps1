@@ -9,5 +9,6 @@ $xboxPackages = @(
     "Microsoft.GamingApp"
 )
 Remove-Packages -Packages $xboxPackages
+
 $xboxServices = @("XblAuthManager", "XblGameSave", "XboxGipSvc", "XboxNetApiSvc")
 Set-ServiceStartup -Name $xboxServices -Type Manual

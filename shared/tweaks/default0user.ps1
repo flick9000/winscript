@@ -1,5 +1,5 @@
 Write-Host '-- Deleting the defaultuser0 Account' -ForegroundColor Magenta
-if (Get-LocalUser -Name 'defaultuser0' -ErrorAction SilentlyContinue) {
+if (Get-LocalUser -Name 'defaultuser0') {
     try {
         Remove-LocalUser -Name 'defaultuser0' -ErrorAction Stop
         Write-Host 'Deleted defaultuser0.'

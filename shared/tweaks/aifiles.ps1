@@ -35,14 +35,13 @@ $aiPaths = @(
 )
 
 foreach ($path in $aiPaths) {
-    if (Test-Path $path) {
-        try {
-            takeown /f $path | Out-Null
-            icacls $path /grant *S-1-5-32-544:F | Out-Null
-            Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
-            Write-Host "Removed: '$path'."
-        } catch {
-            Write-Host "Could not remove: '$path'."
-        }
+    if (-not (Test-Path $path)) { continue }
+    try {
+        takeown /f $path | Out-Null
+        icacls $path /grant *S-1-5-32-544:F | Out-Null
+        Remove-Item -Path $path -Recurse -Force -ErrorAction Stop
+        Write-Host "Removed: '$path'."
+    } catch {
+        Write-Host "Could not remove: '$path'."
     }
 }

@@ -6,7 +6,9 @@ $path = 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches'
 foreach ($category in $categories) { 
     Set-RegValue -Path "$path\$category" -Name "StateFlags$number" -Value 2
 }
+
 Start-Process cleanmgr "/sagerun:$number" -Wait
+
 foreach ($category in $categories) { 
     reg delete "$path\$category" /v "StateFlags$number" /f | Out-Null
 }

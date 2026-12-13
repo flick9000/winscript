@@ -4,6 +4,7 @@ $tempFolders = @(
     "$env:LOCALAPPDATA\Temp\*",
     "$Env:SystemRoot\Prefetch\*"
 )
+
 foreach ($folder in $tempFolders) {
     Remove-Item -Path $folder -Recurse -Force
     Write-Host "Cleared: '$folder'."

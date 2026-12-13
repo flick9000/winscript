@@ -13,6 +13,7 @@ $ccleanerTelemetry = @(
     "(Cfg)SoftwareUpdater",
     "(Cfg)SoftwareUpdaterIpm"
 )
+
 foreach ($path in $ccleanerTelemetry) {
     Set-RegValue -Path 'HKLM\SOFTWARE\Piriform\CCleaner' -Name "$path" -Value 0
 }
