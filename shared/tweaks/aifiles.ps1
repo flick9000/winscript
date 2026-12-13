@@ -15,7 +15,7 @@ $aiPaths = @(
     "$env:ProgramFiles\Microsoft Office\root\Integration\Addons\ActionsServer.msix",
     "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\*.*.*.*\copilot_provider_msix",
     "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application\*.*.*.*\copilot_provider_msix",
-    "${env:ProgramFiles(x86)}\Microsoft\EdgeCore\*.*.*.*\copilot_provider_msix"
+    "${env:ProgramFiles(x86)}\Microsoft\EdgeCore\*.*.*.*\copilot_provider_msix",
 
     "$env:SystemRoot\System32\Windows.AI.MachineLearning.dll",
     "$env:SystemRoot\SysWOW64\Windows.AI.MachineLearning.dll",

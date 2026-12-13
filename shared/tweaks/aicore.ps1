@@ -1,9 +1,15 @@
 Write-Host '-- Removing AI Core' -ForegroundColor Magenta
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' -Name 'DisableAIDataAnalysis' -Value 1
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' -Name 'DisableSettingsAgent' -Value 1
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' -Name 'DisableAgentConnectors' -Value 1
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' -Name 'DisableAgentWorkspaces' -Value 1
-Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' -Name 'DisableRemoteAgentConnectors' -Value 1
+$aiPolicies = @(
+    "DisableAIDataAnalysis",
+    "DisableSettingsAgent",
+    "DisableAgentConnectors",
+    "DisableAgentWorkspaces",
+    "DisableRemoteAgentConnectors"
+)
+
+foreach ($key in $aiPolicies) {
+    Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' -Name $key
+}
 
 Set-TaskState -Name "\Microsoft\Windows\WindowsAI\" -Action Remove
 
