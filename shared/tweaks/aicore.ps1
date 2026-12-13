@@ -8,7 +8,7 @@ $aiPolicies = @(
 )
 
 foreach ($key in $aiPolicies) {
-    Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' -Name $key
+    Set-RegValue -Path 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI' -Name $key -Value 1
 }
 
 Set-TaskState -Name "\Microsoft\Windows\WindowsAI\" -Action Remove
