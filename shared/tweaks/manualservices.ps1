@@ -6,7 +6,6 @@ $manualServices = @(
     "MsKeyboardFilter",
     "PcaSvc",
     "StorSvc",
-    "TextInputManagementService",
     "UsoSvc",
     "WpnService",
     "camsvc",
