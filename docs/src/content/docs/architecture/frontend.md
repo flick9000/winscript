@@ -4,7 +4,7 @@ title: Frontend
 
 WinScript has two frontends: a native desktop application and a browser-based website.
 
-Both are built with Astro and share UI components, localization, assets, and script generators through the `shared/` workspace.
+Both are built with Astro and share UI components, localization, assets, PowerShell tweaks, and helpers through the `shared/` workspace.
 
 ## Shared Components
 
@@ -20,9 +20,26 @@ Both are built with Astro and share UI components, localization, assets, and scr
 
 ## Application State
 
-The frontend's `main.ts` handles most of the event listeners and selection state.
+Each frontend has its own `main.ts` in its `src/scripts/` directory.
 
-The two frontends have separate `main.ts` files, so changes to shared behavior may need to be maintained in both.
+These files handle platform-specific behavior:
+
+- The desktop `main.ts` uses Tauri APIs for native dialogs, file access, updates, running the script, shortcuts, and reading the OS locale.
+- The website `main.ts` uses browser APIs for file download, clipboard access, and detecting the browser locale.
+
+Shared behavior, such as selection state, presets, and script assembly, lives in `shared/scripts/`. Because the two `main.ts` files are separate, changes to shared behavior that is not in `shared/scripts/` may need to be maintained in both.
+
+## Tweaks
+
+Each tweak is a PowerShell file in `shared/tweaks/`. Tweak are not stored in the TypeScript code.
+
+When adding a new tweak:
+
+1. Create `shared/tweaks/<id>.ps1`. The file name must match the `inputId` of the toggle or group item.
+2. Use the helper functions in `shared/helpers/` when possible.
+3. Add the option to the `MainPage.astro` of both frontends.
+4. Add the translation keys to the locale files.
+5. Add the id to a preset in `shared/scripts/tweaks.ts` if it belongs to one.
 
 ## Internationalization
 

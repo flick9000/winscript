@@ -10,16 +10,17 @@ WinScript is a monorepo containing three workspaces:
 
 - **`desktop/`** – The native Windows application, built with Tauri v2, Astro, and Rust.
 - **`website/`** – The browser-based version, built with Astro.
-- **`shared/`** – Common UI components, translations, assets, and script generators used by both frontends.
+- **`shared/`** – Common UI components, translations, assets, PowerShell tweaks, and helpers used by both frontends.
 
-The desktop application and website share most of their implementation. Both use the same UI components, localization files, and script generators.
+The desktop application and website share most of their implementation. Both use the same UI components, localization files, tweak files, and helpers.
 
 This ensures that script generation behaves consistently regardless of which frontend is being used.
 
 ## Design Principles
 
-- **One generator:** Script generation is handled by shared TypeScript code, independent of the DOM or Tauri.
-- **Internationalization:** All user-facing text is translatable and stored in locale files rather than hard-coded into components or generators.
+- **File-based tweaks:** Tweak files are discovered by name at build time. A file is added to the generated script when its matching option is selected.
+- **Reusable helpers:** Common PowerShell functions live in `shared/helpers/` and are added to the generated script as helper functions.
+- **Internationalization:** All user-facing text is translatable and stored in locale files rather than hard-coded into components or scripts.
 - **Small binaries:** Release builds prioritize executable size and performance.
 
 ## Architecture at a Glance
@@ -31,10 +32,12 @@ This ensures that script generation behaves consistently regardless of which fro
           |             |             |
        desktop/      website/      shared/
           |             |             |
-       Tauri v2        Astro       TypeScript
-       Astro           Browser     UI Components
-       Rust            Frontend    Localization
-          |             |          Script Generators
+       Tauri v2        Astro       Astro Components
+       Astro           Browser     Localization
+       Rust            Frontend    Styles & Assets
+          |             |          Tweaks & Helpers
+          |             |
+          |             |
           +-------------+-------------+
                         |
                 Shared Application Logic
