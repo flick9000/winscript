@@ -4,7 +4,7 @@ export async function generateAutounattend() {
 
     let script = code.innerText;
 
-    script = script.replace(/\n/g, "\r\n");
+    script = script.replace(/\r\n/g, "\n");
     script = script.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
     const autoattendScript = `<?xml version="1.0" encoding="utf-8"?>
