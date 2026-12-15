@@ -23,7 +23,8 @@
                 "center": true,
                 "decorations": false,
                 "transparent": true,
-                "fullscreen": false
+                "fullscreen": false,
+                "browserAcceleratorKeys": false
             }
         ],
         "security": {
