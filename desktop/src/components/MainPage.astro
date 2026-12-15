@@ -12,6 +12,7 @@ import ButtonEntry from "@shared/components/ButtonEntry.astro";
 import Select from "@shared/components/Select.astro";
 import Dialogs from "./Dialogs.astro";
 import GroupToggle from "@shared/components/GroupToggle.astro";
+import Notification from "@shared/components/Notification.astro";
 
 interface Props {
     t: Record<string, string>;
@@ -133,7 +134,11 @@ const languages = [
 ---
 
 <Layout locale={locale}>
+    <script is:inline define:vars={{ t }}>
+        window.t = t;
+    </script>
     <Titlebar />
+    <Notification />
     <div class="main-container">
         <Sidebar t={t} />
         <Dialogs

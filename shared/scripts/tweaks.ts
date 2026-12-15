@@ -113,6 +113,18 @@ function uncheckAll() {
 
 document.getElementById("uncheckAll")?.addEventListener("click", uncheckAll);
 
+document.getElementById("copyBtn")?.addEventListener("click", async function () {
+    var textContent = document.getElementById("code")?.innerText;
+    if (!textContent) return;
+
+    try {
+        await navigator.clipboard.writeText(textContent);
+        window.notify(window.t["notify.copy.title"], window.t["notify.copy.desc"]);
+    } catch (error) {
+        window.notify(window.t["notify.copyfailed.title"], window.t["notify.copyfailed.desc"]);
+    }
+});
+
 const basicPreset = [
     "cleanmgr",
     "cleantemp",
@@ -231,7 +243,11 @@ const applyPreset = (ids: string[]) => {
 };
 
 ["basic", "strict", "extreme"].forEach((preset) =>
-    document
-        .getElementById(`${preset}Preset`)
-        ?.addEventListener("click", () => applyPreset(presets[preset])),
+    document.getElementById(`${preset}Preset`)?.addEventListener("click", () => {
+        applyPreset(presets[preset]);
+        window.notify(
+            window.t["notify.preset.title"],
+            window.t["notify.preset.desc"].replace("{preset}", preset),
+        );
+    }),
 );

@@ -12,6 +12,7 @@ import MockupCode from "@shared/components/MockupCode.astro";
 import ButtonEntry from "@shared/components/ButtonEntry.astro";
 import Select from "@shared/components/Select.astro";
 import GroupToggle from "@shared/components/GroupToggle.astro";
+import Notification from "@shared/components/Notification.astro";
 
 interface Props {
     t: Record<string, string>;
@@ -133,6 +134,10 @@ const languages = [
 ---
 
 <Layout locale={locale}>
+    <script is:inline define:vars={{ t }}>
+        window.t = t;
+    </script>
+    <Notification />
     <div class="main-container">
         <Background />
         <Sidebar t={t} />

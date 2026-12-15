@@ -321,9 +321,10 @@ exportBtn?.addEventListener("click", async () => {
 
         if (filePath) {
             await writeTextFile(filePath, JSON.stringify(settings, null, 2));
+            window.notify(window.t["notify.export.title"], window.t["notify.export.desc"]);
         }
-    } catch (error) {
-        console.error("Error saving file:", error);
+    } catch {
+        window.notify(window.t["notify.exportfailed.title"], window.t["notify.exportfailed.desc"]);
     }
 });
 
@@ -351,9 +352,11 @@ importBtn?.addEventListener("click", async () => {
                 radio.checked = settings[radio.id];
                 radio.dispatchEvent(new Event("change"));
             });
+
+            window.notify(window.t["notify.import.title"], window.t["notify.import.desc"]);
         }
-    } catch (error) {
-        console.error("Error importing settings:", error);
+    } catch {
+        window.notify(window.t["notify.importfailed.title"], window.t["notify.importfailed.desc"]);
     }
 });
 
@@ -507,18 +510,6 @@ updateBtn?.addEventListener("click", () => {
     }
 });
 
-// Copy to clipboard button
-document.getElementById("copyBtn")?.addEventListener("click", function () {
-    var textContent = document.getElementById("code")?.innerText;
-    if (!textContent) return;
-
-    try {
-        navigator.clipboard.writeText(textContent);
-    } catch (error) {
-        console.error("Error copying to clipboard:", error);
-    }
-});
-
 // Generate autounattend.xml button
 document.getElementById("autounattendBtn")?.addEventListener("click", async () => {
     const autoattendScript = await generateAutounattend();
@@ -538,8 +529,13 @@ document.getElementById("autounattendBtn")?.addEventListener("click", async () =
         if (filePath) {
             await writeTextFile(filePath, autoattendScript);
         }
-    } catch (error) {
-        console.error("Error saving autoattend:", error);
+
+        window.notify(window.t["notify.autounattend.title"], window.t["notify.autounattend.desc"]);
+    } catch {
+        window.notify(
+            window.t["notify.autounattendfailed.title"],
+            window.t["notify.autounattendfailed.desc"],
+        );
     }
 });
 
@@ -632,13 +628,11 @@ document.getElementById("runBtn")?.addEventListener("click", async function () {
               ];
 
         const command = Command.create("cmd", args);
+        command.spawn();
 
-        command
-            .spawn()
-            .then(() => console.log("Script executed successfully"))
-            .catch((error) => console.error("Error executing script:", error));
-    } catch (error) {
-        console.error("Error:", error);
+        window.notify(window.t["notify.run.title"], window.t["notify.run.desc"]);
+    } catch {
+        window.notify(window.t["notify.runfailed.title"], window.t["notify.runfailed.desc"]);
     }
 });
 

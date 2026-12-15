@@ -179,7 +179,7 @@ exportBtn?.addEventListener("click", () => {
     document.body.removeChild(downloadLink);
     URL.revokeObjectURL(url);
 
-    console.log("File saved successfully");
+    window.notify(window.t["notify.export.title"], window.t["notify.export.desc"]);
 });
 
 importBtn?.addEventListener("click", () => {
@@ -206,8 +206,13 @@ importBtn?.addEventListener("click", () => {
                     radio.checked = settings[radio.id];
                     radio.dispatchEvent(new Event("change"));
                 });
-            } catch (error) {
-                console.error("Error parsing settings:", error);
+
+                window.notify(window.t["notify.import.title"], window.t["notify.import.desc"]);
+            } catch {
+                window.notify(
+                    window.t["notify.importfailed.title"],
+                    window.t["notify.importfailed.desc"],
+                );
             }
         };
 
@@ -240,8 +245,13 @@ document.getElementById("autounattendBtn")?.addEventListener("click", async func
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-    } catch (error) {
-        console.error("Error saving autoattend:", error);
+
+        window.notify(window.t["notify.autounattend.title"], window.t["notify.autounattend.desc"]);
+    } catch {
+        window.notify(
+            window.t["notify.autounattendfailed.title"],
+            window.t["notify.autounattendfailed.desc"],
+        );
     }
 });
 

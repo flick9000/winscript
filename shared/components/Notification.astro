@@ -1,0 +1,91 @@
+<div id="notification" class="notification-container" inert>
+    <div class="notification-header">
+        <img src="/favicon.ico" alt="" />
+        <h1 id="notificationTitle" class="title"></h1>
+    </div>
+    <div class="notification-content">
+        <p id="notificationDescription"></p>
+    </div>
+</div>
+
+<style>
+    .notification-container {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        gap: 8px;
+        padding: 12px;
+        bottom: 16px;
+        right: 16px;
+        width: clamp(300px, 30vw, 400px);
+        min-height: fit-content;
+        background: var(--background);
+        border: 1px solid hsl(from var(--text) h s l / 0.1);
+        z-index: 999;
+        border-radius: 5px;
+        transform: translateX(100%);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease;
+    }
+
+    .notification-container.show {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    .notification-container:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        opacity: 0.01;
+        background-image: url(/noise.png);
+        pointer-events: none;
+    }
+
+    .notification-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .notification-header img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .notification-content p {
+        color: var(--muted);
+    }
+</style>
+
+<script>
+    const notification = document.getElementById("notification");
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+
+    async function notify(title: string, desc: string) {
+        const titleContainer = notification?.querySelector("#notificationTitle");
+        const descriptionContainer = notification?.querySelector("#notificationDescription");
+        if (!notification || !titleContainer || !descriptionContainer) return;
+
+        if (timeout) clearTimeout(timeout);
+
+        titleContainer.textContent = title;
+        descriptionContainer.textContent = desc;
+
+        notification?.classList.add("show");
+        await new Promise<void>((resolve) => {
+            timeout = setTimeout(() => {
+                notification.classList.remove("show");
+                resolve();
+            }, 3000);
+        });
+    }
+
+    window.notify = notify;
+</script>
