@@ -39,8 +39,9 @@ try {
         Write-Status "Administrator privileges required. Requesting elevation..." Warn
 
         $shell = (Get-Process -Id $PID).Path
-        $command = "irm $scriptUrl | iex"
-        $shellArgs = "-NoProfile -ExecutionPolicy Bypass -Command `"$command`""
+        $command = "irm $scriptUrl | iex; Write-Host ''; Write-Host '  Press Enter to close...' -ForegroundColor DarkGray; `$null = Read-Host"
+        $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+        $shellArgs = "-NoProfile -ExecutionPolicy Bypass -EncodedCommand $encoded"
 
         try {
             if (Get-Command wt.exe -ErrorAction SilentlyContinue) {
@@ -53,7 +54,7 @@ try {
             return
         }
 
-        exit
+        [Environment]::Exit(0)
     }
 
     $downloadUrl = "https://github.com/$repo/releases/latest/download/$assetName"
