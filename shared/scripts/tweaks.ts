@@ -111,7 +111,10 @@ function uncheckAll() {
     if (installDiv instanceof HTMLDivElement) installDiv.style.display = "none";
 }
 
-document.getElementById("uncheckAll")?.addEventListener("click", uncheckAll);
+document.getElementById("uncheckAll")?.addEventListener("click", () => {
+    uncheckAll();
+    window.notify(window.t["notify.uncheck.title"], window.t["notify.uncheck.desc"]);
+});
 
 document.getElementById("copyBtn")?.addEventListener("click", async function () {
     var textContent = document.getElementById("code")?.innerText;

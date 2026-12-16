@@ -287,6 +287,8 @@
     "notify.import.desc": "Your configuration has been loaded and applied.",
     "notify.importfailed.title": "Import Failed",
     "notify.importfailed.desc": "Invalid file or unreadable JSON format.",
+    "notify.uncheck.title": "Selections Cleared",
+    "notify.uncheck.desc": "All tweaks and options have been reset.",
     "notify.run.title": "Script Launched",
     "notify.run.desc": "WinScript is running in a new terminal window.",
     "notify.runfailed.title": "Execution Failed",
