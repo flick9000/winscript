@@ -29,7 +29,7 @@ const selectedOption = options.find((option: Option) => option.value === default
     <div class={`custom-select-container`}>
         <div class="custom-select" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
             <div class="selected-value">{selectedOption?.label || ""}</div>
-            <img class="chevron" src="/icons/chevron-down.png" alt="Dropdown arrow" />
+            <img class="chevron" src="/icons/chevron-down.svg" alt="Dropdown arrow" />
 
             <input type="hidden" id={id} name={name} value={defaultValue} />
         </div>
