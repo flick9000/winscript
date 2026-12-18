@@ -1,0 +1,206 @@
+---
+import Tab from "@shared/components/Tab.astro";
+import ScriptToggle from "@shared/components/ScriptToggle.astro";
+import GroupToggle from "@shared/components/GroupToggle.astro";
+
+interface Props {
+    t: Record<string, string>;
+}
+const { t } = Astro.props;
+---
+
+<Tab tab="privacy">
+    <GroupToggle
+        title={t["privacy.appaccess.title"]}
+        description={t["privacy.appaccess.desc"]}
+        icon="/icons/privacy/appaccess.svg"
+        id="appaccess"
+        scripts={[
+            {
+                title: t["privacy.appaccess.location"],
+                inputId: "locationaccess",
+            },
+            {
+                title: t["privacy.appaccess.camera"],
+                inputId: "cameraaccess",
+            },
+            {
+                title: t["privacy.appaccess.microphone"],
+                inputId: "microphoneaccess",
+            },
+            {
+                title: t["privacy.appaccess.filesystem"],
+                inputId: "systemaccess",
+            },
+            {
+                title: t["privacy.appaccess.accountinfo"],
+                inputId: "accinfoaccess",
+            },
+            {
+                title: t["privacy.appaccess.contacts"],
+                inputId: "contactsaccess",
+            },
+            {
+                title: t["privacy.appaccess.callhistory"],
+                inputId: "callhistoryaccess",
+            },
+            {
+                title: t["privacy.appaccess.messages"],
+                inputId: "messagingaccess",
+            },
+            {
+                title: t["privacy.appaccess.notifications"],
+                inputId: "notificationaccess",
+            },
+            {
+                title: t["privacy.appaccess.email"],
+                inputId: "emailaccess",
+            },
+            {
+                title: t["privacy.appaccess.tasks"],
+                inputId: "tasksaccess",
+            },
+            {
+                title: t["privacy.appaccess.diagnostic"],
+                inputId: "diagaccess",
+            },
+            {
+                title: t["privacy.appaccess.voiceactivation"],
+                inputId: "voiceactivationaccess",
+            },
+            {
+                title: t["privacy.appaccess.phone"],
+                inputId: "phoneaccess",
+            },
+            {
+                title: t["privacy.appaccess.trusted"],
+                inputId: "trustedaccess",
+            },
+            {
+                title: t["privacy.appaccess.calendar"],
+                inputId: "calendaraccess",
+            },
+            {
+                title: t["privacy.appaccess.motion"],
+                inputId: "motionaccess",
+            },
+            {
+                title: t["privacy.appaccess.radios"],
+                inputId: "radioaccess",
+            },
+            {
+                title: t["privacy.appaccess.recordings"],
+                inputId: "recordingsaccess",
+            },
+            {
+                title: t["privacy.appaccess.screenshot"],
+                inputId: "screenshotborderaccess",
+            },
+            {
+                title: t["privacy.appaccess.ai"],
+                inputId: "aigenerationaccess",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.updatepause.title"]}
+        inputId="updatepause"
+        icon="/icons/privacy/updatepause.svg"
+        description={t["privacy.updatepause.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.wpbt.title"]}
+        inputId="wpbt"
+        icon="/icons/privacy/wbpt.svg"
+        description={t["privacy.wpbt.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.backgroundapps.title"]}
+        inputId="backgroundapps"
+        icon="/icons/privacy/backgroundapps.svg"
+        description={t["privacy.backgroundapps.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.bitlocker.title"]}
+        inputId="bitlocker"
+        icon="/icons/privacy/bitlocker.svg"
+        description={t["privacy.bitlocker.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.cloudsync.title"]}
+        inputId="cloudsync"
+        icon="/icons/privacy/cloud.svg"
+        description={t["privacy.cloudsync.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.activityfeed.title"]}
+        inputId="activityfeed"
+        icon="/icons/privacy/activity.svg"
+        description={t["privacy.activityfeed.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.notificationtray.title"]}
+        inputId="notificationtray"
+        icon="/icons/privacy/notifications.svg"
+        description={t["privacy.notificationtray.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.automap.title"]}
+        inputId="automap"
+        icon="/icons/privacy/map.svg"
+        description={t["privacy.automap.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.default0user.title"]}
+        inputId="default0user"
+        icon="/icons/privacy/default0.svg"
+        description={t["privacy.default0user.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.lockscreencamera.title"]}
+        inputId="lockscreencamera"
+        icon="/icons/privacy/camera.svg"
+        description={t["privacy.lockscreencamera.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["privacy.biometrics.title"]}
+        inputId="biometrics"
+        icon="/icons/privacy/biometrics.svg"
+        description={t["privacy.biometrics.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+</Tab>

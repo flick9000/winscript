@@ -1,0 +1,116 @@
+---
+import Tab from "@shared/components/Tab.astro";
+import ScriptToggle from "@shared/components/ScriptToggle.astro";
+import GroupToggle from "@shared/components/GroupToggle.astro";
+
+interface Props {
+    t: Record<string, string>;
+}
+const { t } = Astro.props;
+---
+
+<Tab tab="miscellanous">
+    <GroupToggle
+        title={t["misc.uisettings.title"]}
+        description={t["misc.uisettings.desc"]}
+        icon="/icons/misc/ui.svg"
+        id="uisettings"
+        scripts={[
+            {
+                title: t["misc.darkmode.title"],
+                inputId: "darkmode",
+            },
+            {
+                title: t["misc.classicmenu.title"],
+                inputId: "classicmenu",
+            },
+            {
+                title: t["misc.filextensions.title"],
+                inputId: "filextensions",
+            },
+            {
+                title: t["misc.endtask.title"],
+                inputId: "endtask",
+            },
+            {
+                title: t["misc.hiddenfiles.title"],
+                inputId: "hiddenfiles",
+            },
+            {
+                title: t["misc.taskbarleft.title"],
+                inputId: "taskbarleft",
+            },
+            {
+                title: t["misc.recentapps.title"],
+                inputId: "recentapps",
+            },
+            {
+                title: t["misc.settingshome.title"],
+                inputId: "settingshome",
+            },
+            {
+                title: t["misc.homegallery.title"],
+                inputId: "homegallery",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["misc.mpo.title"]}
+        inputId="mpo"
+        icon="/icons/misc/mpo.svg"
+        description={t["misc.mpo.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["misc.utctime.title"]}
+        inputId="utctime"
+        icon="/icons/misc/utctime.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["misc.numlockstartup.title"]}
+        inputId="numlockstartup"
+        icon="/icons/misc/numlock.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["misc.stickykeys.title"]}
+        inputId="stickykeys"
+        icon="/icons/misc/sticky.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["misc.snapflyout.title"]}
+        inputId="snapflyout"
+        icon="/icons/misc/snap.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["misc.detailedbsod.title"]}
+        inputId="detailedbsod"
+        icon="/icons/misc/bsod.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["misc.verboselogon.title"]}
+        inputId="verboselogon"
+        icon="/icons/misc/verbose.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+</Tab>
