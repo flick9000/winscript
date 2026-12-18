@@ -36,7 +36,7 @@ Each tweak is a PowerShell file in `shared/tweaks/`. Tweak are not stored in the
 When adding a new tweak:
 
 1. Create `shared/tweaks/<id>.ps1`. The file name must match the `inputId` of the toggle or group item.
-2. Use the helper functions in `shared/helpers/` when possible.
+2. Use the helper functions in `shared/tweaks/helpers/` when possible.
 3. Add the option to the `MainPage.astro` of both frontends.
 4. Add the translation keys to the locale files.
 5. Add the id to a preset in `shared/scripts/tweaks.ts` if it belongs to one.

@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
         container?.querySelectorAll(`.${className}`).forEach((el) => el.remove());
     }
 
-    const helpers = import.meta.glob("../helpers/*.ps1", {
+    const helpers = import.meta.glob("../tweaks/helpers/*.ps1", {
         eager: true,
         query: "?raw",
         import: "default",

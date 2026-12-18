@@ -19,7 +19,7 @@ This ensures that script generation behaves consistently regardless of which fro
 ## Design Principles
 
 - **File-based tweaks:** Tweak files are discovered by name at build time. A file is added to the generated script when its matching option is selected.
-- **Reusable helpers:** Common PowerShell functions live in `shared/helpers/` and are added to the generated script as helper functions.
+- **Reusable helpers:** Common PowerShell functions live in `shared/tweaks/helpers/` and are added to the generated script as helper functions.
 - **Internationalization:** All user-facing text is translatable and stored in locale files rather than hard-coded into components or scripts.
 - **Small binaries:** Release builds prioritize executable size and performance.
 

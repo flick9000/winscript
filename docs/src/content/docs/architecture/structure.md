@@ -23,15 +23,15 @@ Contains the browser version of WinScript.
 
 Contains code and assets used by both frontends.
 
-| Path                 | Purpose                                                                    |
-| -------------------- | -------------------------------------------------------------------------- |
-| `shared/tweaks/`     | One PowerShell script per tweak, named after its `inputId`                 |
-| `shared/helpers/`    | Reusable PowerShell helper functions                                       |
-| `shared/scripts/`    | Shared scripts for tweak selection, app installation, and unattended setup |
-| `shared/components/` | Shared UI components                                                       |
-| `shared/i18n/`       | Translation files and localization utilities                               |
-| `shared/public/`     | Shared icons, flags, logos, and backgrounds                                |
-| `shared/styles/`     | Shared stylesheets                                                         |
+| Path                     | Purpose                                                                    |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `shared/tweaks/`         | One PowerShell script per tweak, named after its `inputId`                 |
+| `shared/tweaks/helpers/` | Reusable PowerShell helper functions                                       |
+| `shared/scripts/`        | Shared scripts for tweak selection, app installation, and unattended setup |
+| `shared/components/`     | Shared UI components                                                       |
+| `shared/i18n/`           | Translation files and localization utilities                               |
+| `shared/public/`         | Shared icons, flags, logos, and backgrounds                                |
+| `shared/styles/`         | Shared stylesheets                                                         |
 
 ## Repository Map
 
@@ -61,7 +61,7 @@ These are not shared imports as they differ in functionality. The desktop worksp
 | If you want to...                       | Look in...                     |
 | --------------------------------------- | ------------------------------ |
 | Add or modify a tweak                   | `shared/tweaks/`               |
-| Add a PowerShell helper function        | `shared/helpers/`              |
+| Add a PowerShell helper function        | `shared/tweaks/helpers/`       |
 | Change presets or tweak selection logic | `shared/scripts/tweaks.ts`     |
 | Add an application                      | `shared/scripts/appinstall.ts` |
 | Modify unattended setup generation      | `shared/scripts/unattend.ts`   |
