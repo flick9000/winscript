@@ -1,0 +1,54 @@
+---
+import Tab from "@shared/components/Tab.astro";
+import { languages } from "@shared/i18n/languages";
+
+interface Props {
+    t: Record<string, string>;
+}
+const { t } = Astro.props;
+---
+
+<Tab tab="localizations">
+    {
+        languages.map((lang) => (
+            <div class="content-entry localization-entry" data-lang-code={lang.code}>
+                <div>
+                    <img
+                        src={`/icons/flags/${lang.code}.svg`}
+                        width="24"
+                        height="24"
+                        alt={lang.name}
+                        style="pointer-events: none;"
+                        class="flag-img"
+                    />
+                    <div>
+                        <h1>{lang.name}</h1>
+                        <p class="translator-info">
+                            {t["localizations.translatedBy"]}{" "}
+                            <a
+                                href={lang.translatorUrl}
+                                target="_blank"
+                                style="text-decoration: underline;"
+                            >
+                                {lang.translator}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <button class="use-lang-btn" data-locale={lang.code}>
+                    {t["localizations.useLanguage"]}
+                </button>
+            </div>
+        ))
+    }
+</Tab>
+
+<style>
+    .localization-entry img {
+        max-width: 24px;
+    }
+    .use-lang-btn {
+        max-width: fit-content;
+        padding-inline: 16px;
+    }
+</style>

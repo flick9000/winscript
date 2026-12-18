@@ -1,0 +1,51 @@
+---
+import Tab from "@shared/components/Tab.astro";
+import ScriptToggle from "@shared/components/ScriptToggle.astro";
+
+interface Props {
+    t: Record<string, string>;
+}
+const { t } = Astro.props;
+---
+
+<Tab tab="gaming">
+    <ScriptToggle
+        title={t["gaming.windowedoptimizations.title"]}
+        inputId="windowedoptimizations"
+        icon="/icons/gaming/windowed.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["gaming.fullscreenoptimizations.title"]}
+        inputId="fullscreenoptimizations"
+        icon="/icons/gaming/fullscreen.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["gaming.mouseacc.title"]}
+        inputId="mouseacc"
+        icon="/icons/gaming/mouse.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["gaming.gamemode.title"]}
+        inputId="gamemode"
+        icon="/icons/gaming/gamemode.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["gaming.gamebar.title"]}
+        inputId="gamebar"
+        icon="/icons/gaming/gamebar.svg"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+</Tab>

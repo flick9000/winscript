@@ -1,0 +1,225 @@
+---
+import Tab from "@shared/components/Tab.astro";
+import ScriptToggle from "@shared/components/ScriptToggle.astro";
+import ScriptGroup from "@shared/components/ScriptGroup.astro";
+
+interface Props {
+    t: Record<string, string>;
+}
+const { t } = Astro.props;
+---
+
+<Tab tab="performance">
+    <ScriptGroup
+        title={t["performance.dns.title"]}
+        description=""
+        icon="/icons/performance/dns.svg"
+        scripts={[
+            {
+                title: t["common.none"],
+                inputId: "none",
+                radio: true,
+                group: "dns",
+            },
+            {
+                title: t["performance.dns.googledns"],
+                inputId: "googledns",
+                radio: true,
+                group: "dns",
+            },
+            {
+                title: t["performance.dns.cloudflaredns"],
+                inputId: "cloudflaredns",
+                radio: true,
+                group: "dns",
+            },
+            {
+                title: t["performance.dns.quad9dns"],
+                inputId: "quad9dns",
+                radio: true,
+                group: "dns",
+            },
+            {
+                title: t["performance.dns.opendns"],
+                inputId: "opendns",
+                radio: true,
+                group: "dns",
+            },
+            {
+                title: t["performance.dns.adguardns"],
+                inputId: "adguardns",
+                radio: true,
+                group: "dns",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptGroup
+        title={t["performance.powerplan.title"]}
+        description=""
+        icon="/icons/performance/powerplan.svg"
+        scripts={[
+            {
+                title: t["common.none"],
+                inputId: "none",
+                radio: true,
+                group: "powerplan",
+            },
+            {
+                title: t["performance.powerplan.balanced"],
+                inputId: "balanced",
+                radio: true,
+                group: "powerplan",
+            },
+            {
+                title: t["performance.powerplan.highperformance"],
+                inputId: "highperformance",
+                radio: true,
+                group: "powerplan",
+            },
+            {
+                title: t["performance.powerplan.ultimateperformance"],
+                inputId: "ultimateperformance",
+                radio: true,
+                group: "powerplan",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptGroup
+        title={t["performance.powerplansettings.title"]}
+        description={t["performance.powerplansettings.desc"]}
+        icon="/icons/performance/powerplansettings.svg"
+        scripts={[
+            {
+                title: t["performance.powerplansettings.powermanagement"],
+                inputId: "powermanagement",
+                group: "powerplansettings",
+            },
+            {
+                title: t["performance.powerplansettings.usbsuspending"],
+                inputId: "usbsuspending",
+                group: "powerplansettings",
+            },
+            {
+                title: t["performance.powerplansettings.disktimeout"],
+                inputId: "disktimeout",
+                group: "powerplansettings",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.manualservices.title"]}
+        inputId="manualservices"
+        icon="/icons/performance/manual.svg"
+        description={t["performance.manualservices.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.transparency.title"]}
+        inputId="transparency"
+        icon="/icons/performance/transparency.svg"
+        description={t["performance.transparency.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.hags.title"]}
+        inputId="hags"
+        icon="/icons/performance/hags.svg"
+        description={t["performance.hags.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.ipv6.title"]}
+        inputId="ipv6"
+        icon="/icons/performance/ipv6.svg"
+        description={t["performance.ipv6.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.mousedelay.title"]}
+        inputId="mousedelay"
+        icon="/icons/performance/menudelay.svg"
+        description={t["performance.mousedelay.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.limitdefender.title"]}
+        inputId="limitdefender"
+        icon="/icons/performance/limit.svg"
+        description={t["performance.limitdefender.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.coreisolation.title"]}
+        inputId="coreisolation"
+        icon="/icons/performance/vbs.svg"
+        description={t["performance.coreisolation.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.disableprefetch.title"]}
+        inputId="disableprefetch"
+        icon="/icons/performance/superfetch.svg"
+        description={t["performance.disableprefetch.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.storagesense.title"]}
+        inputId="storagesense"
+        icon="/icons/performance/storage.svg"
+        description={t["performance.storagesense.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.wsearch.title"]}
+        inputId="wsearch"
+        icon="/icons/performance/search.svg"
+        description={t["performance.wsearch.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.faststartup.title"]}
+        inputId="faststartup"
+        icon="/icons/performance/faststartup.svg"
+        description={t["performance.faststartup.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["performance.disablehibernation.title"]}
+        inputId="disablehibernation"
+        icon="/icons/performance/hibernation.svg"
+        description={t["performance.disablehibernation.desc"]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+</Tab>

@@ -1,0 +1,149 @@
+---
+import Tab from "@shared/components/Tab.astro";
+import ScriptGroup from "@shared/components/ScriptGroup.astro";
+import GroupToggle from "@shared/components/GroupToggle.astro";
+
+interface Props {
+    t: Record<string, string>;
+}
+const { t } = Astro.props;
+---
+
+<Tab tab="telemetry">
+    <GroupToggle
+        title={t["telemetry.telemetry.title"]}
+        description={t["telemetry.telemetry.desc"]}
+        icon="/icons/telemetry/telemetry.svg"
+        id="windowstelemetry"
+        scripts={[
+            {
+                title: t["telemetry.windows"],
+                inputId: "wtelemetry",
+            },
+            {
+                title: t["telemetry.windowssearch"],
+                inputId: "wsearchtelemetry",
+            },
+            {
+                title: t["telemetry.office"],
+                inputId: "officetelemetry",
+            },
+            {
+                title: t["telemetry.feedback"],
+                inputId: "wfeedback",
+            },
+            {
+                title: t["telemetry.handwriting"],
+                inputId: "handwriting",
+            },
+            {
+                title: t["telemetry.windowsdrm"],
+                inputId: "windowsdrm",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <GroupToggle
+        title={t["telemetry.3rdparty.title"]}
+        description={t["telemetry.3rdparty.desc"]}
+        icon="/icons/telemetry/3rdparty.svg"
+        id="3rdpartytelemetry"
+        scripts={[
+            {
+                title: t["telemetry.adobetelemetry"],
+                inputId: "adobetelemetry",
+            },
+            {
+                title: t["telemetry.nvidiatelemetry"],
+                inputId: "nvidiatelemetry",
+            },
+            {
+                title: t["telemetry.vscodetelemetry"],
+                inputId: "vscodetelemetry",
+            },
+            {
+                title: t["telemetry.mediatelemetry"],
+                inputId: "mediatelemetry",
+            },
+            {
+                title: t["telemetry.powershelltelemetry"],
+                inputId: "powershelltelemetry",
+            },
+            {
+                title: t["telemetry.ccleanertelemetry"],
+                inputId: "ccleanertelemetry",
+            },
+            {
+                title: t["telemetry.googleupdates"],
+                inputId: "googleupdates",
+            },
+            {
+                title: t["telemetry.adobeupdates"],
+                inputId: "adobeupdates",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptGroup
+        title={t["telemetry.update.title"]}
+        description={t["telemetry.update.desc"]}
+        icon="/icons/telemetry/update.svg"
+        scripts={[
+            {
+                title: t["common.none"],
+                inputId: "none",
+                radio: true,
+                group: "updates",
+            },
+            {
+                title: t["telemetry.defaultupdates"],
+                inputId: "defaultupdate",
+                radio: true,
+                group: "updates",
+            },
+            {
+                title: t["telemetry.securityupdate"],
+                inputId: "securityupdate",
+                radio: true,
+                group: "updates",
+            },
+            {
+                title: t["telemetry.disableupdate"],
+                inputId: "disableupdate",
+                radio: true,
+                group: "updates",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptGroup
+        title={t["telemetry.updatesettings.title"]}
+        description={t["telemetry.updatesettings.desc"]}
+        icon="/icons/telemetry/settings.svg"
+        scripts={[
+            {
+                title: t["telemetry.deliveryoptimization.title"],
+                description: t["telemetry.deliveryoptimization.desc"],
+                inputId: "deliveryoptimization",
+            },
+            {
+                title: t["telemetry.meteredconnection.title"],
+                description: t["telemetry.meteredconnection.desc"],
+                inputId: "meteredconnection",
+            },
+            {
+                title: t["telemetry.driverupdates.title"],
+                description: t["telemetry.driverupdates.desc"],
+                inputId: "driverupdates",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+</Tab>

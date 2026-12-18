@@ -1,0 +1,146 @@
+---
+import Tab from "@shared/components/Tab.astro";
+import ScriptToggle from "@shared/components/ScriptToggle.astro";
+import ButtonEntry from "@shared/components/ButtonEntry.astro";
+import ScriptGroup from "@shared/components/ScriptGroup.astro";
+
+interface Props {
+    t: Record<string, string>;
+    desktop?: boolean;
+}
+const { t, desktop } = Astro.props;
+---
+
+<Tab tab="tools">
+    {
+        desktop && (
+            <details>
+                <summary class="content-entry">
+                    <div>
+                        <img src="/icons/tools/shortcuts.svg" alt="" />
+                        <div>
+                            <h1>{t["tools.shortcuts.title"]}</h1>
+                            <p>{t["tools.shortcuts.desc"]}</p>
+                        </div>
+                    </div>
+                    <img class="chevron" src="/icons/chevron-down.svg" alt="" />
+                </summary>
+
+                <ButtonEntry
+                    title={t["tools.shortcuts.windowsSettings"]}
+                    buttonTitle={t["common.open"]}
+                    buttonId="openSettings"
+                />
+
+                <ButtonEntry
+                    title={t["tools.shortcuts.deviceManager"]}
+                    buttonTitle={t["common.open"]}
+                    buttonId="openDeviceManager"
+                />
+
+                <ButtonEntry
+                    title={t["tools.shortcuts.controlPanel"]}
+                    buttonTitle={t["common.open"]}
+                    buttonId="openControlPanel"
+                />
+
+                <ButtonEntry
+                    title={t["tools.shortcuts.visualEffects"]}
+                    buttonTitle={t["common.open"]}
+                    buttonId="openVisualEffects"
+                />
+
+                <ButtonEntry
+                    title={t["tools.shortcuts.batteryReport"]}
+                    buttonTitle={t["common.open"]}
+                    buttonId="batteryReport"
+                />
+
+                <ButtonEntry
+                    title={t["tools.shortcuts.virtualMemory"]}
+                    buttonTitle={t["common.open"]}
+                    buttonId="openPageFile"
+                />
+
+                <ButtonEntry
+                    title={t["tools.shortcuts.msConfig"]}
+                    buttonTitle={t["common.open"]}
+                    buttonId="openMSConfig"
+                />
+            </details>
+        )
+    }
+
+    <ScriptGroup
+        title={t["tools.cleanup.title"]}
+        description={t["tools.cleanup.desc"]}
+        icon="/icons/tools/clean.svg"
+        scripts={[
+            {
+                title: t["tools.cleanup.cleanmgr"],
+                inputId: "cleanmgr",
+            },
+            {
+                title: t["tools.cleanup.cleantemp"],
+                inputId: "cleantemp",
+            },
+            {
+                title: t["tools.cleanup.emptyrecycle"],
+                inputId: "emptyrecycle",
+            },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptGroup
+        title={t["tools.repair.title"]}
+        description={t["tools.repair.desc"]}
+        icon="/icons/tools/sfc.svg"
+        scripts={[
+            {
+                title: t["tools.repair.dism"],
+                inputId: "dism",
+            },
+            { title: t["tools.repair.sfc"], inputId: "sfc" },
+        ]}
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["tools.restorepoint.title"]}
+        description={t["tools.restorepoint.desc"]}
+        icon="/icons/tools/restore.svg"
+        inputId="restorepoint"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["tools.browserhistory.title"]}
+        description={t["tools.browserhistory.desc"]}
+        icon="/icons/tools/browser.svg"
+        inputId="browserhistory"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["tools.resetnetwork.title"]}
+        description={t["tools.resetnetwork.desc"]}
+        icon="/icons/tools/network.svg"
+        inputId="resetnetwork"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+
+    <ScriptToggle
+        title={t["tools.installmas.title"]}
+        description={t["tools.installmas.desc"]}
+        icon="/icons/tools/key.svg"
+        inputId="installmas"
+        offText={t["common.off"]}
+        onText={t["common.on"]}
+    />
+</Tab>

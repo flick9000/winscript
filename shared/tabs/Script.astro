@@ -1,0 +1,81 @@
+---
+import Tab from "@shared/components/Tab.astro";
+import MockupCode from "@shared/components/MockupCode.astro";
+import ButtonEntry from "@shared/components/ButtonEntry.astro";
+
+interface Props {
+    t: Record<string, string>;
+    desktop?: boolean;
+}
+const { t, desktop } = Astro.props;
+---
+
+<Tab tab="script">
+    <MockupCode />
+
+    {
+        desktop ? (
+            <ButtonEntry
+                title={t["script.run.title"]}
+                buttonTitle={t["script.run.btn"]}
+                buttonId="runBtn"
+                icon="/icons/script/run.svg"
+            />
+        ) : (
+            <ButtonEntry
+                title={t["script.download.title"]}
+                buttonTitle={t["script.download.btn"]}
+                buttonId="downloadBtn"
+                icon="/icons/script/run.svg"
+            />
+        )
+    }
+
+    <ButtonEntry
+        title={t["script.copy.title"]}
+        buttonTitle={t["script.copy.btn"]}
+        buttonId="copyBtn"
+        icon="/icons/script/copy.svg"
+    />
+
+    <ButtonEntry
+        title={t["script.autounattend.title"]}
+        buttonTitle={t["script.autounattend.btn"]}
+        buttonId="autounattendBtn"
+        icon="/icons/script/autounattend.svg"
+    />
+
+    <details>
+        <summary class="content-entry">
+            <div>
+                <img src="/icons/script/preset.svg" alt="" />
+                <div>
+                    <h1>{t["script.presets.title"]}</h1>
+                    <p></p>
+                </div>
+            </div>
+            <img class="chevron" src="/icons/chevron-down.svg" alt="" />
+        </summary>
+
+        <ButtonEntry
+            title={t["script.presets.basic.title"]}
+            buttonTitle={t["script.apply"]}
+            buttonId="basicPreset"
+            description={t["script.presets.basic.desc"]}
+        />
+
+        <ButtonEntry
+            title={t["script.presets.strict.title"]}
+            buttonTitle={t["script.apply"]}
+            buttonId="strictPreset"
+            description={t["script.presets.strict.desc"]}
+        />
+
+        <ButtonEntry
+            title={t["script.presets.extreme.title"]}
+            buttonTitle={t["script.apply"]}
+            buttonId="extremePreset"
+            description={t["script.presets.extreme.desc"]}
+        />
+    </details>
+</Tab>
