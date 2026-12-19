@@ -10,6 +10,7 @@ import { relaunch } from "@tauri-apps/plugin-process";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { getMatches } from "@tauri-apps/plugin-cli";
 import { generateAutounattend } from "@shared/scripts/unattend";
+import { invoke } from "@tauri-apps/api/core";
 
 async function loadConfig() {
     const matches = await getMatches();
@@ -170,12 +171,20 @@ foreach ($process in $processes) {
 
 isInstalled();
 
-// Apply Mica if OS = Windows 11
 function isWindows11() {
     const osVersion = version();
     const buildNumber = parseInt(osVersion.split(".")[2], 10);
     return buildNumber >= 22631;
 }
+
+async function setAccentColor() {
+    const accentColor = await invoke("get_accent_color");
+    if (accentColor) {
+        document.documentElement.style.setProperty("--primary", String(accentColor));
+    }
+}
+
+setAccentColor();
 
 function applyMica() {
     try {

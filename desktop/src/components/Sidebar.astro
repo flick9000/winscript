@@ -84,7 +84,7 @@ const { t } = Astro.props;
             border-color: transparent;
         }
         to {
-            border-color: var(--muted);
+            border-color: var(--primary);
         }
     }
     .sidebar {
@@ -97,7 +97,6 @@ const { t } = Astro.props;
         padding-top: calc(1.5rem + 32px);
         min-width: 300px;
         margin-left: 1rem;
-        /* border: 1px solid red; */
     }
 
     .sidebar-header {
@@ -159,6 +158,7 @@ const { t } = Astro.props;
     .sidebar-entry > img {
         max-width: 22px;
     }
+
     @media screen and (max-width: 800px) {
         .sidebar {
             display: none;

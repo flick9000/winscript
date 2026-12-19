@@ -81,11 +81,11 @@
     }
 
     input:checked + .slider {
-        background-color: #6040bf !important;
+        background-color: var(--primary) !important;
     }
 
     input:focus + .slider {
-        box-shadow: 0 0 1px #6040bf !important;
+        box-shadow: 0 0 1px var(--primary) !important;
     }
 
     input:checked + .slider:before {
@@ -357,12 +357,12 @@ details[open] .chevron {
 }
 
 input:checked + .slider {
-    background-color: #6040bf;
+    background-color: var(--primary);
     border: none;
 }
 
 input:focus + .slider {
-    box-shadow: 0 0 1px #6040bf;
+    box-shadow: 0 0 1px var(--primary);
 }
 
 input:checked + .slider:before {
