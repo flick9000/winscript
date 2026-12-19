@@ -15,8 +15,6 @@ Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\CurrentVersion\M365Copilot' 
 Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\CurrentVersion\M365Copilot' -Name 'IsCompanionWindowAvailable' -Value 0
 Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'TaskbarCompanion' -Value 0
 Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband\AuxilliaryPins' -Name 'CopilotPWAPin' -Value 0
-Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\Shell\BrandedKey' -Name 'BrandedKeyChoiceType' -Value "Search" -Type REG_SZ
-Set-RegValue -Path 'HKCU\Software\Microsoft\Windows\Shell\BrandedKey' -Name 'AppAumid' -Value "" -Type REG_SZ
 Set-RegValue -Path 'HKCU\Software\Policies\Microsoft\Windows\CopilotKey' -Name 'SetCopilotHardwareKey' -Value "" -Type REG_SZ
 Set-ServiceStartup "MicrosoftCopilotElevationService" -Type Manual -Stop
 
