@@ -216,7 +216,6 @@
     "misc.detailedbsod.title": "Enable Detailed BSOD",
     "misc.verboselogon.title": "Enable Verbose Logon",
     "install.search": "Search an app",
-    "install.manualInput": "Enter package ID",
     "install.addApp": "Add App",
     "install.packageManager": "Package Manager",
     "install.update.title": "Update Installed Apps",

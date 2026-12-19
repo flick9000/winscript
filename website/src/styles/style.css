@@ -323,26 +323,6 @@ input:checked + .slider:before {
     outline: none;
 }
 
-.manual-input {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-#manualInput {
-    margin-bottom: 0;
-    max-width: 160px;
-    &::placeholder {
-        font-size: 12px;
-    }
-}
-
-#manualList {
-    margin-left: 4px;
-    margin-block: 8px;
-    color: var(--muted);
-}
-
 .content {
     overflow: hidden !important;
 }

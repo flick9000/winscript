@@ -79,11 +79,6 @@ function uncheckAll() {
     const radios = document.querySelectorAll('input[type="radio"]');
     const indicator = document.querySelectorAll(".indicator");
 
-    window.manualURLs = [];
-
-    const manualList = document.getElementById("manualList");
-    if (manualList) manualList.innerHTML = "";
-
     checkboxes.forEach((checkbox) => {
         if (checkbox instanceof HTMLInputElement && checkbox.checked) {
             checkbox.checked = false;

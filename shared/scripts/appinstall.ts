@@ -497,10 +497,6 @@ const appList = [
 ];
 
 function appInstall(manager: "chocolatey" | "winget") {
-    if (!window.manualURLs) {
-        window.manualURLs = [];
-    }
-
     function getCheckedUrls() {
         return appList
             .filter((app) => {
@@ -511,7 +507,7 @@ function appInstall(manager: "chocolatey" | "winget") {
     }
 
     const checkedUrls = getCheckedUrls();
-    const allUrls = [...checkedUrls, ...(window.manualURLs ?? [])];
+    const allUrls = [...checkedUrls];
     const finalURL = allUrls
         .filter((url) => url && url.trim() !== "")
         .map((url) => `\\"${url}\\"`)
@@ -553,11 +549,6 @@ function appInstall(manager: "chocolatey" | "winget") {
 
     const installingApps = document.querySelector(".installingApps");
     if (installingApps) installingApps.textContent = allUrls.join(", ");
-
-    const manualList = document.getElementById("manualList");
-    if (window.manualURLs.length > 0 && manualList) {
-        manualList.innerHTML = "Manual packages added: " + window.manualURLs.join(" | ");
-    }
 }
 
 const packageManagerDropdown = document.getElementById("packageManager") as HTMLInputElement;
@@ -578,32 +569,6 @@ packageManagerDropdown?.addEventListener("change", () => {
     }
 
     selectedPackageManager = packageManagerDropdown.value;
-});
-
-function isValidManualId(manualId: string) {
-    return /^[A-Za-z0-9._+\-]+$/.test(manualId);
-}
-
-// Add manual ID button
-document.getElementById("addApp")?.addEventListener("click", () => {
-    const manualInput = document.getElementById("manualInput") as HTMLInputElement;
-    const manualList = document.getElementById("manualList");
-    if (!manualInput || !manualList) return;
-
-    const inputValue = manualInput.value.trim();
-
-    if (!isValidManualId(inputValue)) {
-        manualList.innerHTML = "Please enter a valid package ID.";
-        return;
-    }
-    if (window.manualURLs) window.manualURLs.push(inputValue);
-    manualInput.value = "";
-
-    if (selectedPackageManager === "chocolatey") {
-        appInstall("chocolatey");
-    } else if (selectedPackageManager === "winget") {
-        appInstall("winget");
-    }
 });
 
 // App checkbox listeners
