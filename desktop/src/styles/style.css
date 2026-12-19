@@ -218,7 +218,7 @@ button:hover {
     border: 1px solid hsla(0, 0%, 0%, 0.3);
     padding-inline: 12px;
     border-radius: 5px;
-    min-height: 64px;
+    min-height: 68px;
 }
 
 .content-entry:hover {
@@ -385,7 +385,6 @@ input:checked + .slider:before {
     align-items: center;
     gap: 8px;
     border: 1px solid hsl(from var(--text) h s l / 0.05);
-    border-bottom: 1px solid hsl(from var(--text) h s l / 0.3);
     padding-inline: 12px;
     border-radius: 5px;
     min-height: 32px;
@@ -408,9 +407,6 @@ input:checked + .slider:before {
 #manualInput {
     margin-bottom: 0;
     max-width: 160px;
-    &::placeholder {
-        font-size: 12px;
-    }
 }
 
 #manualList {
