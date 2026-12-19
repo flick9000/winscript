@@ -311,6 +311,14 @@ input:checked + .slider:before {
     margin-bottom: 1rem;
 }
 
+#searchBar {
+    background-image: url(/icons/performance/search.svg);
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    background-size: 16px;
+    padding-left: 36px;
+}
+
 .app-search:focus {
     outline: none;
 }
