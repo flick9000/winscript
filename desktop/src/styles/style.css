@@ -234,7 +234,7 @@ button:hover {
 }
 
 .content-entry .chevron {
-    max-width: 12px;
+    max-width: 16px;
     margin-right: 8px;
     transition: transform 0.2s ease-out;
 }
