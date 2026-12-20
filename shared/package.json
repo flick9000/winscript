@@ -3,6 +3,10 @@
     "private": true,
     "version": "2.30.0",
     "type": "module",
+    "scripts": {
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
     "devDependencies": {
         "prettier": "^3.5.3",
         "prettier-plugin-astro": "^0.14.1",
